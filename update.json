@@ -1,6 +1,10 @@
 {
-  "version": "1.6.0",
-  "notes": "精緻可愛介面、圖示修正、線上更新（可選）",
-  "windows": { "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.6.0/StarDreamCabin-v1.6.0.exe" },
-  "mac": { "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.6.0/StarDreamCabin-v1.6.0.dmg" }
+  "version": "1.7.0",
+  "notes": "改名為小新郵輪助手",
+  "windows": {
+    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.0/StarDreamCabin-v1.7.0.exe"
+  },
+  "mac": {
+    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.0/StarDreamCabin-v1.7.0.dmg"
+  }
 }
