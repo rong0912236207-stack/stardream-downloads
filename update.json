@@ -1,10 +1,10 @@
 {
-  "version": "1.7.1",
-  "notes": "修正攻略頁外連（KKday/JOYTEL/蝦皮等）點了沒反應，改用瀏覽器開啟",
+  "version": "1.7.2",
+  "notes": "修正攻略頁外連點了沒反應、修正 Windows 線上更新失敗",
   "windows": {
-    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.1/StarDreamCabin-v1.7.1.exe"
+    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.2/StarDreamCabin-v1.7.2.exe"
   },
   "mac": {
-    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.1/StarDreamCabin-v1.7.1.dmg"
+    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.2/StarDreamCabin-v1.7.2.dmg"
   }
 }
