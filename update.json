@@ -1,10 +1,6 @@
 {
-  "version": "1.7.3",
-  "notes": "修正攻略頁外連點了沒反應、修正 Windows 線上更新失敗",
-  "windows": {
-    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.3/StarDreamCabin-v1.7.3.exe"
-  },
-  "mac": {
-    "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.2/StarDreamCabin-v1.7.2.dmg"
-  }
+  "version": "1.7.4",
+  "notes": "修正攻略頁外連、修正 Windows 線上更新",
+  "windows": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.4/StarDreamCabin-v1.7.4.exe"},
+  "mac": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.7.4/StarDreamCabin-v1.7.4.dmg"}
 }
