@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小新郵輪聊天室</title>
-<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#eaf5ff,#fff0f6);color:#173a5e;height:100dvh;display:flex;flex-direction:column}
 header{padding:14px 16px;background:linear-gradient(90deg,#bfe6ff,#ffd3e8);font-weight:900;font-size:20px}
@@ -20,45 +19,52 @@ button{border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight
 </style></head><body>
 <header>💬 小新郵輪聊天室 <span id="status">連線中…</span></header>
 <div id="msgs"></div>
-<div class="note">公開聊天室，請勿留下電話、帳號密碼等個人資料。廣告與辱罵訊息會被移除。</div>
+<div class="note">公開聊天室，訊息保留 7 天。請勿留下電話、帳號密碼等個人資料。廣告與辱罵訊息會被移除。</div>
 <footer>
 <input id="nick" maxlength="12" placeholder="暱稱">
 <input id="text" maxlength="300" placeholder="打字聊天…">
 <button id="send">送出</button>
 </footer>
 <script>
-const TOPIC='xiaoxin-cruise/chat/v1';
+// 部署 Worker 後，把下面換成 Cloudflare 給的網址（例如 https://xiaoxin-chat.xxx.workers.dev）
+const API='https://xiaoxin-chat.rong0912236207.workers.dev';
 const nickEl=document.getElementById('nick'),textEl=document.getElementById('text'),msgs=document.getElementById('msgs'),statusEl=document.getElementById('status');
 nickEl.value=localStorage.getItem('chatNick')||'';
-let lastSend=0;
-function add(nick,text,ts,me){
-  const d=document.createElement('div');d.className='msg'+(me?' me':'');
-  const t=new Date(ts||Date.now());
+let device=localStorage.getItem('chatDevice');
+if(!device){device='d-'+Math.random().toString(16).slice(2)+Date.now().toString(16);localStorage.setItem('chatDevice',device);}
+let lastTs=0;const seen=new Set();
+function add(m){
+  if(seen.has(m.id))return;seen.add(m.id);
+  const d=document.createElement('div');d.className='msg'+(m.nick===nickEl.value.trim()?' me':'');
   d.innerHTML='<span class="nick"></span><span class="time"></span><div class="text"></div>';
-  d.querySelector('.nick').textContent=nick;
-  d.querySelector('.time').textContent=t.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
-  d.querySelector('.text').textContent=text;
+  d.querySelector('.nick').textContent=m.nick;
+  d.querySelector('.time').textContent=new Date(m.ts).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+  d.querySelector('.text').textContent=m.text;
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
   while(msgs.children.length>200)msgs.removeChild(msgs.firstChild);
 }
-const client=mqtt.connect('wss://mqtt.eclipseprojects.io:443/mqtt',{clientId:'xiaoxin-'+Math.random().toString(16).slice(2),clean:true,connectTimeout:8000});
-client.on('connect',()=>{statusEl.textContent='已連線';client.subscribe(TOPIC);});
-client.on('reconnect',()=>statusEl.textContent='重新連線中…');
-client.on('offline',()=>statusEl.textContent='離線');
-client.on('message',(topic,payload)=>{
-  try{const m=JSON.parse(payload.toString());if(m.nick&&m.text)add(m.nick,m.text,m.ts,m.nick===nickEl.value.trim());}catch(e){}
-});
-function send(){
+async function poll(){
+  if(document.hidden)return;
+  try{
+    const r=await fetch(API+'/messages?since='+lastTs);
+    const data=await r.json();
+    if(data.ok){statusEl.textContent='已連線';data.messages.forEach(m=>{add(m);lastTs=Math.max(lastTs,m.ts);});}
+  }catch(e){statusEl.textContent='重新連線中…';}
+}
+async function send(){
   const nick=nickEl.value.trim(),text=textEl.value.trim();
   if(!nick){alert('先取個暱稱');nickEl.focus();return;}
   if(!text)return;
-  if(/https?:\/\/|www\./i.test(text)){alert('聊天室不能貼連結');return;}
-  if(Date.now()-lastSend<2000){alert('慢一點，不要連續刷訊息');return;}
-  lastSend=Date.now();localStorage.setItem('chatNick',nick);
-  client.publish(TOPIC,JSON.stringify({nick,text,ts:Date.now()}));
-  textEl.value='';textEl.focus();
+  localStorage.setItem('chatNick',nick);
+  try{
+    const r=await fetch(API+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick,text,device})});
+    const data=await r.json();
+    if(!data.ok){alert(data.error||'送不出去，等一下再試');return;}
+    textEl.value='';textEl.focus();poll();
+  }catch(e){alert('網路連不上，等一下再試');}
 }
 document.getElementById('send').onclick=send;
 textEl.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-add('小新','歡迎來到聊天室！取個暱稱就可以跟船友聊天了 🚢',Date.now(),false);
+add({id:0,nick:'小新',text:'歡迎來到聊天室！取個暱稱就可以跟船友聊天了 🚢',ts:Date.now()});
+poll();setInterval(poll,4000);
 </script></body></html>
