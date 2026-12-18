@@ -820,5 +820,7 @@ footer .card{padding:24px}
   topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 })();
 </script>
+<div style="text-align:center;padding:18px;color:#5b7a99;font-weight:700">👀 瀏覽人次：<span id="viewCount">…</span></div>
+<script>fetch('https://xiaoxin-chat.rong0912236207.workers.dev/views').then(r=>r.json()).then(d=>{if(d.ok)document.getElementById('viewCount').textContent=d.views.toLocaleString();}).catch(()=>{});</script>
 </body>
 </html>
