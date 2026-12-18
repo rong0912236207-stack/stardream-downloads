@@ -17,7 +17,7 @@ input{border:2px solid #cfe6f7;border-radius:999px;padding:12px 16px;font-size:1
 button{border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(90deg,#4aa8e8,#ff9ec4);cursor:pointer}
 .note{padding:6px 16px;font-size:13px;color:#7a93ad;background:#fff}
 </style></head><body>
-<header>💬 小新郵輪聊天室 <span id="status">連線中…</span></header>
+<header>💬 小新郵輪聊天室 <span id="status">連線中…</span> <button id="adminBtn" style="float:right;padding:6px 14px;font-size:14px">管理</button></header>
 <div id="msgs"></div>
 <div class="note">公開聊天室，訊息保留 7 天。請勿留下電話、帳號密碼等個人資料。廣告與辱罵訊息會被移除。</div>
 <footer>
@@ -40,6 +40,11 @@ function add(m){
   d.querySelector('.nick').textContent=m.nick;
   d.querySelector('.time').textContent=new Date(m.ts).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
   d.querySelector('.text').textContent=m.text;
+  if(localStorage.getItem('chatAdmin')&&m.id>0){const b=document.createElement('div');
+    b.innerHTML='<button style="padding:4px 12px;font-size:13px;margin:6px 6px 0 0">刪除</button><button style="padding:4px 12px;font-size:13px;margin-top:6px">封人</button>';
+    const act=async(path)=>{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+localStorage.getItem('chatAdmin')},body:JSON.stringify({id:m.id})});const data=await r.json();alert(data.ok?'完成':'失敗：'+(data.error||''));if(data.ok)location.reload();};
+    b.children[0].onclick=()=>act('/admin/delete');b.children[1].onclick=()=>{if(confirm('封鎖這個人並刪他的訊息？'))act('/admin/ban');};
+    d.appendChild(b);}
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
   while(msgs.children.length>200)msgs.removeChild(msgs.firstChild);
 }
@@ -65,6 +70,10 @@ async function send(){
 }
 document.getElementById('send').onclick=send;
 textEl.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.getElementById('adminBtn').onclick=()=>{
+  if(localStorage.getItem('chatAdmin')){if(confirm('離開管理模式？')){localStorage.removeItem('chatAdmin');location.reload();}return;}
+  const k=prompt('輸入管理密碼');if(k){localStorage.setItem('chatAdmin',k);alert('已進入管理模式，訊息旁會出現刪除/封人');location.reload();}
+};
 add({id:0,nick:'小新',text:'歡迎來到聊天室！取個暱稱就可以跟船友聊天了 🚢',ts:Date.now()});
 poll();setInterval(poll,4000);
 </script></body></html>
