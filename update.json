@@ -1,6 +1,6 @@
 {
-  "version": "1.8.1",
+  "version": "1.8.2",
   "notes": "修正攻略頁外連、修正 Windows 線上更新",
-  "windows": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.1/StarDreamCabin.exe"},
-  "mac": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.1/StarDreamCabin.dmg"}
+  "windows": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.2/StarDreamCabin.exe"},
+  "mac": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.2/StarDreamCabin.dmg"}
 }
