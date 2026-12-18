@@ -71,8 +71,15 @@ async function send(){
 document.getElementById('send').onclick=send;
 textEl.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
 document.getElementById('adminBtn').onclick=()=>{
-  if(localStorage.getItem('chatAdmin')){if(confirm('離開管理模式？')){localStorage.removeItem('chatAdmin');location.reload();}return;}
-  const k=prompt('輸入管理密碼');if(k){localStorage.setItem('chatAdmin',k);alert('已進入管理模式，訊息旁會出現刪除/封人');location.reload();}
+  if(localStorage.getItem('chatAdmin')){localStorage.removeItem('chatAdmin');location.reload();return;}
+  const box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99';
+  box.innerHTML='<div style="background:#fff;border-radius:18px;padding:22px;width:86%;max-width:360px;text-align:center"><div style="font-weight:900;font-size:19px;margin-bottom:14px">輸入管理密碼</div><input id="adminKey" type="password" style="width:100%;margin-bottom:14px" placeholder="管理密碼"><div style="display:flex;gap:10px;justify-content:center"><button id="adminOk">確定</button><button id="adminCancel" style="background:#b9c9d8">取消</button></div></div>';
+  document.body.appendChild(box);
+  const inp=box.querySelector('#adminKey');inp.focus();
+  box.querySelector('#adminCancel').onclick=()=>box.remove();
+  box.querySelector('#adminOk').onclick=()=>{const k=inp.value.trim();if(k){localStorage.setItem('chatAdmin',k);location.reload();}};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')box.querySelector('#adminOk').click();});
 };
 add({id:0,nick:'小新',text:'歡迎來到聊天室！取個暱稱就可以跟船友聊天了 🚢',ts:Date.now()});
 poll();setInterval(poll,4000);
