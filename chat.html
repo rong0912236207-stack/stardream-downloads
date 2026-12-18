@@ -41,7 +41,7 @@ function add(nick,text,ts,me){
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
   while(msgs.children.length>200)msgs.removeChild(msgs.firstChild);
 }
-const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'xiaoxin-'+Math.random().toString(16).slice(2),clean:true,connectTimeout:8000});
+const client=mqtt.connect('wss://mqtt.eclipseprojects.io:443/mqtt',{clientId:'xiaoxin-'+Math.random().toString(16).slice(2),clean:true,connectTimeout:8000});
 client.on('connect',()=>{statusEl.textContent='已連線';client.subscribe(TOPIC);});
 client.on('reconnect',()=>statusEl.textContent='重新連線中…');
 client.on('offline',()=>statusEl.textContent='離線');
