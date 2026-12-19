@@ -1,6 +1,6 @@
 {
-  "version": "1.8.3",
+  "version": "1.8.6",
   "notes": "新增聊天室：同船旅客即時交流、分享資訊",
-  "windows": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.3/StarDreamCabin.exe"},
-  "mac": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.3/StarDreamCabin.dmg"}
+  "windows": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.6/StarDreamCabin.exe"},
+  "mac": {"url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.6/StarDreamCabin.dmg"}
 }
