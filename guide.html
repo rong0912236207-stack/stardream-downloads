@@ -910,7 +910,7 @@ body.in-page main.wrap section.active{display:block!important;margin-top:10px}
 
 <script>
 (function(){
-  var titles={boarding:'🚢 登船流程',rooms:'🛏️ 房型怎麼選',food:'🍽️ 餐廳美食',fun:'🎭 船上娛樂',points:'🎰 賭場積分',ports:'🏝️ 港口玩法',tips:'⚠️ 注意事項',affiliate:'🧳 行程・票券・eSIM',faq:'❓ 常見問題'};
+  var titles={boarding:'🚢 登船流程',rooms:'🛏️ 房型怎麼選',food:'🍽️ 餐廳美食',fun:'🎭 船上娛樂',points:'🎰 賭場積分',ports:'🏝️ 港口玩法',tips:'⚠️ 注意事項',affiliate:'🧳 行程・票券・eSIM',prices:'💸 自費價目表',faq:'❓ 常見問題'};
   function showPage(id){
     if(!titles[id])return goHome();
     document.querySelectorAll('main.wrap section').forEach(function(s){var on=s.id===id;s.classList.toggle('active',on);s.style.display=on?'block':'none';s.hidden=!on});document.querySelector('.hero').style.display='none';document.getElementById('homeMenu').style.display='none';
