@@ -11,19 +11,19 @@ jobs:
     steps:
       - name: Download release assets from build repo
         run: |
-          curl -fL -o StarDreamCabin-v1.8.22.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.22/StarDreamCabin-v1.8.22.exe
-          curl -fL -o StarDreamCabin-v1.8.22.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.22/StarDreamCabin-v1.8.22.dmg
-          ls -lh StarDreamCabin-v1.8.22.exe StarDreamCabin-v1.8.22.dmg
+          curl -fL -o StarDreamCabin-v1.8.23.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.23/StarDreamCabin-v1.8.23.exe
+          curl -fL -o StarDreamCabin-v1.8.23.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.23/StarDreamCabin-v1.8.23.dmg
+          ls -lh StarDreamCabin-v1.8.23.exe StarDreamCabin-v1.8.23.dmg
       - name: Create release
         run: |
           cat > notes.md <<'EOF'
-          ## v1.8.22 更新內容
-          - 付費 NT$100 綁機器開啟全功能：查房／攻略／聊天室／已訂房間／查看付款方式（港務費積分抵扣）
+          ## v1.8.23 更新內容
+          - 付費 NT$100 綁機器開啟全功能，含查房攻略聊天室已訂房間查看付款方式          - 怎麼使用：下載程式、付費 NT$100 自動解鎖、登入查詢
           - 作者區 LINE 聯繫
-          - 代查費用洽詢：不會用程式沒關係，幫你查探索星號房間和積分；代訂房洽詢，LINE 聯繫 @577nxwzp https://lin.ee/96I2R0O
+          - 不會用程式沒關係！幫你查探索星號房間和積分；代查房代訂房費用洽詢。LINE 聯繫 @577nxwzp https://lin.ee/96I2R0O
           - 攻略：https://rong0912236207-stack.github.io/stardream-downloads/guide.html
           ## 下載
-          - Windows：StarDreamCabin-v1.8.22.exe
-          - Mac（Apple Silicon）：StarDreamCabin-v1.8.22.dmg
+          - Windows：StarDreamCabin-v1.8.23.exe
+          - Mac（Apple Silicon）：StarDreamCabin-v1.8.23.dmg
           EOF
-          gh release create v1.8.22 StarDreamCabin-v1.8.22.exe StarDreamCabin-v1.8.22.dmg -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.22" --notes-file notes.md
+          gh release create v1.8.23 StarDreamCabin-v1.8.23.exe StarDreamCabin-v1.8.23.dmg -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.23" --notes-file notes.md
