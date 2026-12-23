@@ -5,18 +5,14 @@ permissions:
   contents: write
 jobs:
   publish:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Download build artifacts
+      - name: Download release assets from build repo
         run: |
-          mkdir -p win mac
-          gh run download 51254858138 -R rong0912236207-stack/stardream-build -D win
-          gh run download 51254858083 -R rong0912236207-stack/stardream-build -D mac
-          find win mac -type f
-          cp "$(find win -name StarDreamCabin.exe | head -1)" ./StarDreamCabin.exe
-          cp "$(find mac -name StarDreamCabin.dmg | head -1)" ./StarDreamCabin.dmg
+          curl -fL -o StarDreamCabin.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.18/StarDreamCabin.exe
+          curl -fL -o StarDreamCabin.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.18/StarDreamCabin.dmg
           ls -lh StarDreamCabin.exe StarDreamCabin.dmg
       - name: Create release
         run: |
