@@ -18,15 +18,13 @@ jobs:
           CANON='✅ '+LINE
           def clean(s):
               return re.sub(r'<(p|div|li|span)[^>]*>\s*</\1>','',s)
-          # index.html
           p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
-          s=re.sub(r'<li[^>]*>(?:(?!</li>).)*?付費 NT\$100(?:(?!</li>).)*?</li>','',s,flags=re.S)
-          s=s.replace('｜付費 NT$100 綁機器開啟全功能','')
-          s=s.replace('付費 NT$100 綁機器開啟全功能。','')
           s=re.sub(r'💰\s*付費 NT\$100[^<]*','',s)
           s,n=re.subn(r'✅\s*付費 NT\$100[^<]*',CANON,s,count=1)
           assert n==1, 'index canonical not found'
-          # 怎麼使用：下載程式、付費 NT$100 自動解鎖、登入查詢
+          s=re.sub(r'<li[^>]*>(?:(?!</li>).)*?</li>',lambda m:'' if ('付費 NT$100' in m.group(0) and LINE not in m.group(0)) else m.group(0),s,flags=re.S)
+          s=s.replace('｜付費 NT$100 綁機器開啟全功能','')
+          s=s.replace('付費 NT$100 綁機器開啟全功能。','')
           repl=[
            ('🔐 啟動碼授權','🔐 付費自動解鎖'),
            ('一台電腦一個啟動碼，輸入一次之後開程式直接用。','付費後自動解鎖全功能，綁定這台機器，之後開程式直接用。'),
@@ -47,7 +45,6 @@ jobs:
            ('提供機器碼即可付費 NT$100 自動解鎖。','付費啟用有問題，可在此留言洽詢。'),
           ]
           for a,b in repl: s=s.replace(a,b)
-          # 其餘含舊流程的句子整句拿掉
           s=re.sub(r'[^<>。？]*(?:啟動碼|機器碼)[^<>。？]*[。？]','',s)
           s=clean(s); p.write_text(s,encoding='utf-8')
           print('index NT$100 count',s.count('NT$100'))
@@ -56,7 +53,6 @@ jobs:
           assert s.count('NT$100')==2, s.count('NT$100')
           assert '啟動碼' not in s and '機器碼' not in s
           assert '免費使用' not in s and '代查房月費' not in s
-          # guide.html
           p=pathlib.Path('guide.html'); s=p.read_text(encoding='utf-8')
           s,n=re.subn(r'——付費 NT\$100[^<]*','<br>'+CANON,s,count=1)
           assert n==1, 'guide heading not found'
