@@ -11,20 +11,19 @@ jobs:
     steps:
       - name: Download release assets from build repo
         run: |
-          curl -fL -o StarDreamCabin-v1.8.20.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.20/StarDreamCabin-v1.8.20.exe
-          curl -fL -o StarDreamCabin-v1.8.20.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.20/StarDreamCabin-v1.8.20.dmg
-          ls -lh StarDreamCabin-v1.8.20.exe StarDreamCabin-v1.8.20.dmg
+          curl -fL -o StarDreamCabin-v1.8.21.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.21/StarDreamCabin-v1.8.21.exe
+          curl -fL -o StarDreamCabin-v1.8.21.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.21/StarDreamCabin-v1.8.21.dmg
+          ls -lh StarDreamCabin-v1.8.21.exe StarDreamCabin-v1.8.21.dmg
       - name: Create release
         run: |
           cat > notes.md <<'EOF'
-          ## v1.8.20 更新內容
-          - 免費下載使用；付費 NT$100 解鎖「查看付款方式」：看港務費能不能用積分抵、扣幾分、實際金額，付費後自動解鎖
-          - 免費：查房／攻略／聊天室／已訂房間
+          ## v1.8.21 更新內容
+          - 付費 NT$100 綁機器開啟全功能：查房／攻略／聊天室／已訂房間／查看付款方式（港務費積分抵扣）
           - 作者區 LINE 聯繫
           - 代查房月費廣告：不會用程式沒關係！代查房月費只要 NT$100，幫你查探索星號房間和積分；代訂房洽詢，LINE 聯繫 @577nxwzp https://lin.ee/96I2R0O
           - 攻略：https://rong0912236207-stack.github.io/stardream-downloads/guide.html
           ## 下載
-          - Windows：StarDreamCabin-v1.8.20.exe
-          - Mac（Apple Silicon）：StarDreamCabin-v1.8.20.dmg
+          - Windows：StarDreamCabin-v1.8.21.exe
+          - Mac（Apple Silicon）：StarDreamCabin-v1.8.21.dmg
           EOF
-          gh release create v1.8.20 StarDreamCabin-v1.8.20.exe StarDreamCabin-v1.8.20.dmg -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.20" --notes-file notes.md
+          gh release create v1.8.21 StarDreamCabin-v1.8.21.exe StarDreamCabin-v1.8.21.dmg -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.21" --notes-file notes.md
