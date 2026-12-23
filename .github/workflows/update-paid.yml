@@ -1,0 +1,55 @@
+name: Update Paid Sites
+on:
+  push:
+    paths:
+      - .github/workflows/update-paid.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update download site and guide
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          paid = '付費 NT$100 綁機器開啟全功能'
+          def edit(name, pairs):
+              p = pathlib.Path(name); s = p.read_text(encoding='utf-8')
+              for a, b in pairs:
+                  s = s.replace(a, b)
+              p.write_text(s, encoding='utf-8')
+              return s
+          idx = edit('index.html', [
+              ('免費查房、攻略、聊天室，付費 NT$100 解鎖港務費積分抵扣', paid + '：查房、攻略、聊天室、港務費積分抵扣'),
+              ('免費使用查房、攻略、聊天室；付費 NT$100 解鎖查看港務費積分抵扣', paid + '：查房、攻略、聊天室、港務費積分抵扣'),
+              ('目前版本 v1.8.20｜免費下載使用｜', '目前版本 v1.8.21｜' + paid + '｜'),
+              ('免費功能：免費查房、攻略、聊天室。', paid + '：查房、攻略、聊天室。'),
+              ('付費解鎖：付費 NT$100 一次即可一直使用，解鎖查看港務費積分抵扣。', paid + '，含查看付款方式（港務費積分抵扣）。'),
+              ('✅ 免費：查房／攻略／聊天室／已訂房間', '✅ ' + paid + '：查房／攻略／聊天室／已訂房間'),
+              ('💰 付費 NT$100 解鎖「查看付款方式」', '💰 ' + paid + '，含「查看付款方式」'),
+              ('探索星號完整攻略（免費）', '探索星號完整攻略'),
+              ('v1.8.20', 'v1.8.21'), ('1.8.20', '1.8.21'),
+              ('v3.22', 'v3.23'), ('3.22', '3.23'),
+          ])
+          guide = edit('guide.html', [
+              ('免費查房、攻略、聊天室，付費 NT$100 解鎖港務費積分抵扣', paid + '：查房、攻略、聊天室、港務費積分抵扣'),
+              ('v1.8.20', 'v1.8.21'), ('v3.22', 'v3.23'),
+          ])
+          assert '免費' not in idx, [l for l in idx.splitlines() if '免費' in l]
+          assert 'v1.8.21' in idx and 'v3.23' in idx and paid in idx
+          assert '免費查房' not in guide and paid in guide
+          data = {"version": "1.8.21", "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.21/StarDreamCabin-v1.8.21.exe", "macUrl": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.21/StarDreamCabin-v1.8.21.dmg", "notes": paid + "；安卓版 v3.23 同步上架，檔名帶版本號。"}
+          pathlib.Path('update.json').write_text(json.dumps(data, ensure_ascii=False) + '\n', encoding='utf-8')
+          print('index/guide/update updated')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html guide.html update.json
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m '兩站改付費 NT$100 綁機器全功能：桌面 v1.8.21、安卓 v3.23'
+          git push
