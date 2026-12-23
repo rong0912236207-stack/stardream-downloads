@@ -1,0 +1,34 @@
+name: Publish Desktop Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download build artifacts
+        run: |
+          mkdir -p win mac
+          gh run download 51254858138 -R rong0912236207-stack/stardream-build -D win
+          gh run download 51254858083 -R rong0912236207-stack/stardream-build -D mac
+          find win mac -type f
+          cp "$(find win -name StarDreamCabin.exe | head -1)" ./StarDreamCabin.exe
+          cp "$(find mac -name StarDreamCabin.dmg | head -1)" ./StarDreamCabin.dmg
+          ls -lh StarDreamCabin.exe StarDreamCabin.dmg
+      - name: Create release
+        run: |
+          cat > notes.md <<'EOF'
+          ## v1.8.18 更新內容
+          - 查看付款方式：付費 NT$100，付費後自動解鎖
+          - 免費：查房／攻略／聊天室／已訂房間
+          - 作者區 LINE 聯繫
+          - 代查房月費廣告：不會用程式沒關係！代查房月費只要 NT$100，幫你查探索星號房間和積分；代訂房洽詢，LINE 聯繫 @577nxwzp https://lin.ee/96I2R0O
+          - 攻略：https://rong0912236207-stack.github.io/stardream-downloads/guide.html
+          ## 下載
+          - Windows：StarDreamCabin.exe
+          - Mac（Apple Silicon）：StarDreamCabin.dmg
+          EOF
+          gh release create v1.8.18 StarDreamCabin.exe StarDreamCabin.dmg -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.18" --notes-file notes.md
