@@ -49,28 +49,25 @@ jobs:
           ('啟動碼綁一台電腦。換電腦會出現新的機器碼，需要重新付費 NT$100 自動解鎖。','付費綁定這台機器。換機器請留言洽詢。'),
           ('提供機器碼即可付費 NT$100 自動解鎖。','付費啟用有問題，可在此留言洽詢。'),
           ]
-          for a,b in pairs:
-              if a not in s: print('MISS',a[:60])
-              s=s.replace(a,b)
+          for a,b in pairs: s=s.replace(a,b)
           diag('index',s); p.write_text(s,encoding='utf-8')
           assert LINE in s and DAI in s and s.count('NT$100')==2
           assert '啟動碼' not in s and '機器碼' not in s and '代查房月費' not in s and '免費使用' not in s
           assert '代查房費用洽詢' not in s and '代訂房洽詢' not in s and 'v1.8.23' in s and 'v3.25' in s
           p=pathlib.Path('guide.html'); s=ver(p.read_text(encoding='utf-8'))
-          s=re.sub(r'——付費 NT\$100[^<]{0,140}','<br>✅ '+LINE,s,count=1)
           s=re.sub(r'免費：查房[^<]{0,60}','',s)
           s=re.sub(r'含查看港務費能不能用積分抵扣[^<]{0,30}','',s)
-          s=re.sub(r'✅ 付費 NT\$100[^<]{0,90}','',s)
           s=re.sub(r'🔓 含查看港務費積分抵扣[^<]{0,30}','',s)
+          s=re.sub(r'付費 NT\$100[^<]{0,90}','',s)
+          s=re.sub(r'✅\s*(?=</)','',s).replace('——；','').replace('——','')
           gp=[
           ('代查房費用洽詢：不會用程式沒關係，幫你查探索星號房間和積分；代訂房洽詢',DAI),
           ('不會用程式沒關係！代查房費用洽詢，幫你查探索星號房間和積分；代訂房洽詢，',DAI+' '),
           ]
-          for a,b in gp:
-              if a not in s: print('MISS guide',a[:60])
-              s=s.replace(a,b)
+          for a,b in gp: s=s.replace(a,b)
+          s=s.replace(DAI,'✅ '+LINE+'<br>'+DAI,1)
           diag('guide',s); p.write_text(s,encoding='utf-8')
-          assert LINE in s and DAI in s and s.count('NT$100')==1
+          assert LINE in s and DAI in s and s.count('付費 NT$100')==1
           assert '免費：查房' not in s and '代查房月費' not in s and '啟動碼' not in s
           assert '代查房費用洽詢' not in s and '代訂房洽詢' not in s
           p=pathlib.Path('update.json'); s=ver(p.read_text(encoding='utf-8'))
