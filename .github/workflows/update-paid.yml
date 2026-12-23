@@ -14,7 +14,7 @@ jobs:
       - name: Update download site and guide
         run: |
           python3 - <<'PY'
-          import json, pathlib
+          import json, pathlib, re
           paid = '付費 NT$100 綁機器開啟全功能'
           def edit(name, pairs):
               p = pathlib.Path(name); s = p.read_text(encoding='utf-8')
@@ -41,11 +41,17 @@ jobs:
           ])
           guide = edit('guide.html', [
               ('免費查房、攻略、聊天室，付費 NT$100 解鎖港務費積分抵扣', paid + '：查房、攻略、聊天室、港務費積分抵扣'),
+              ('免費查房', paid + '：查房'),
+              ('，付費 NT$100 解鎖港務費積分抵扣', '、港務費積分抵扣'),
+              ('，付費 NT$100解鎖港務費積分抵扣', '、港務費積分抵扣'),
+              ('付費 NT$100 解鎖港務費積分抵扣', '含港務費積分抵扣'),
               ('v1.8.20', 'v1.8.21'), ('v3.22', 'v3.23'),
           ])
+          guide = re.sub(r'免費(<[^>]+>)?查房', paid + '：查房', guide)
+          pathlib.Path('guide.html').write_text(guide, encoding='utf-8')
           assert '免費' not in idx, [l for l in idx.splitlines() if '免費' in l]
           assert 'v1.8.21' in idx and 'v3.23' in idx and paid in idx
-          assert '免費查房' not in guide and paid in guide
+          assert '免費查房' not in guide and paid in guide, [l[:300] for l in guide.splitlines() if '小新郵輪助手' in l]
           data = {"version": "1.8.21", "url": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.21/StarDreamCabin-v1.8.21.exe", "macUrl": "https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.21/StarDreamCabin-v1.8.21.dmg", "notes": paid + "；安卓版 v3.23 同步上架，檔名帶版本號。"}
           pathlib.Path('update.json').write_text(json.dumps(data, ensure_ascii=False) + '\n', encoding='utf-8')
           print('index/guide/update updated')
