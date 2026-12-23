@@ -25,8 +25,7 @@ jobs:
           def diag(name,s):
               print(name,'NT count',s.count('NT$100'))
               for m in re.finditer(r'NT\$100|啟動碼|機器碼|代查房',s): print(repr(s[max(0,m.start()-50):m.start()+90]))
-          # index
-          p=pathlib.Path('index.html'); s=versions(p.read_text(encoding='utf-8')); diag('index before',s)
+          p=pathlib.Path('index.html'); s=versions(p.read_text(encoding='utf-8'))
           s=re.sub(r'💰(?:(?!</p>|</div>|</li>).)*?付費後自動解鎖）','',s,flags=re.S)
           s,n=re.subn(r'✅(?:(?!</p>|</div>|</li>).)*?付費(?:(?!</p>|</div>|</li>).)*?已訂房間',CANON,s,count=1,flags=re.S)
           print('index canonical',n)
@@ -42,19 +41,14 @@ jobs:
            ('把機器碼傳給客服，並留下 LINE ID 或 Email，即可付費 NT$100 自動解鎖。','在程式內付費，付款完成自動解鎖全功能。'),
            ('輸入啟動碼開始查','登入查詢'),
            ('收到啟動碼後輸入解鎖，登入自己的會員帳號就能查詢。','登入自己的會員帳號，就能開始查詢。'),
-           ('程式打開會顯示你的機器碼，把機器碼傳給客服，取得啟動碼。','開啟程式付費，付款完成自動解鎖全功能。'),
-           ('程式打開會顯示你的機器碼，把機器碼傳給客服，付費 NT$100 自動解鎖。','開啟程式付費，付款完成自動解鎖全功能。'),
-           ('輸入啟動碼按解鎖，之後這台電腦開程式直接用，不用再打。','解鎖後這台機器開程式直接用。'),
-           ('程式打開會顯示你的機器碼，傳給客服取得啟動碼，輸入解鎖即可。','開啟程式付費，付款完成自動解鎖全功能。'),
-           ('程式打開會顯示你的機器碼，傳給客服付費 NT$100 自動解鎖，輸入解鎖即可。','開啟程式付費，付款完成自動解鎖全功能。'),
            ('帳號和設定都還在，不用重新輸入啟動碼。','帳號和設定都還在。'),
            ('啟動碼怎麼取得？','付費後怎麼解鎖？'),
            ('提供機器碼即可取得啟動碼。','付費啟用有問題，可在此留言洽詢。'),
-           ('提供機器碼即可付費 NT$100 自動解鎖。','付費啟用有問題，可在此留言洽詢。'),
           ]
           for a,b in repl: s=s.replace(a,b)
+          s=re.sub(r'<li[^>]*>(?:(?!</li>).)*?</li>',lambda m:'<li>開啟程式付費，付款完成自動解鎖全功能。</li>' if ('機器碼' in m.group(0) or '啟動碼' in m.group(0)) else m.group(0),s,flags=re.S)
           s=re.sub(r'[^<>。？]*(?:啟動碼|機器碼)[^<>。？]*[。？]','',s)
-          s=s.replace('📣 不會用程式沒關係！','📣')
+          s=s.replace('<h2>📣 不會用程式沒關係！</h2>','<h2>📣 代查房／代訂房</h2>')
           s=re.sub(r'代查房費用洽詢，幫你查探索星號房間和積分；代訂房洽詢，',DAI+' ',s)
           s=clean(s); diag('index after',s); p.write_text(s,encoding='utf-8')
           assert LINE in s and DAI in s and '付費 NT$100 自動解鎖' in s and '登入查詢' in s
@@ -62,8 +56,7 @@ jobs:
           assert '啟動碼' not in s and '機器碼' not in s and '代查房月費' not in s and '免費使用' not in s
           assert '代查房費用洽詢' not in s and '代訂房洽詢' not in s
           assert 'v1.8.23' in s and 'v3.25' in s and '1.8.22' not in s and '3.24' not in s
-          # guide
-          p=pathlib.Path('guide.html'); s=versions(p.read_text(encoding='utf-8')); diag('guide before',s)
+          p=pathlib.Path('guide.html'); s=versions(p.read_text(encoding='utf-8'))
           s,n=re.subn(r'——付費 NT\$100(?:(?!</h1>|</div>|</p>).)*?積分抵扣','<br>'+CANON,s,count=1,flags=re.S)
           print('guide heading',n)
           s=re.sub(r'免費：查房.*?已訂房間','',s,flags=re.S)
@@ -76,7 +69,6 @@ jobs:
           assert LINE in s and DAI in s and s.count('NT$100')==1, s.count('NT$100')
           assert '免費：查房' not in s and '代查房月費' not in s and '啟動碼' not in s
           assert '代查房費用洽詢' not in s and '代訂房洽詢' not in s
-          # update.json
           p=pathlib.Path('update.json'); s=versions(p.read_text(encoding='utf-8'))
           s=re.sub(r'付費 NT\$100[^\"]*','付費 NT$100 綁機器開啟全功能，含查房攻略聊天室已訂房間查看付款方式；安卓版 v3.25 同步上架，檔名帶版本號。'+DAI,s)
           p.write_text(s,encoding='utf-8'); print(s)
