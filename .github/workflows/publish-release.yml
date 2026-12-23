@@ -11,13 +11,13 @@ jobs:
     steps:
       - name: Download release assets from build repo
         run: |
-          curl -fL -o StarDreamCabin.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.19/StarDreamCabin.exe
-          curl -fL -o StarDreamCabin.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.19/StarDreamCabin.dmg
+          curl -fL -o StarDreamCabin.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.20/StarDreamCabin.exe
+          curl -fL -o StarDreamCabin.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.20/StarDreamCabin.dmg
           ls -lh StarDreamCabin.exe StarDreamCabin.dmg
       - name: Create release
         run: |
           cat > notes.md <<'EOF'
-          ## v1.8.19 更新內容
+          ## v1.8.20 更新內容
           - 免費下載使用；付費 NT$100 解鎖「查看付款方式」：看港務費能不能用積分抵、扣幾分、實際金額，付費後自動解鎖
           - 免費：查房／攻略／聊天室／已訂房間
           - 作者區 LINE 聯繫
@@ -27,4 +27,4 @@ jobs:
           - Windows：StarDreamCabin.exe
           - Mac（Apple Silicon）：StarDreamCabin.dmg
           EOF
-          gh release create v1.8.19 StarDreamCabin.exe StarDreamCabin.dmg -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.19" --notes-file notes.md
+          gh release create v1.8.20 StarDreamCabin.exe StarDreamCabin.dmg -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.20" --notes-file notes.md
