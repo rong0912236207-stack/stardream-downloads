@@ -5,7 +5,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -22,7 +22,7 @@ jobs:
         run: |
           cat > notes.md <<'EOF'
           ## v1.8.18 更新內容
-          - 查看付款方式：付費 NT$100，付費後自動解鎖
+          - 免費下載使用；付費 NT$100 解鎖「查看付款方式」：看港務費能不能用積分抵、扣幾分、實際金額，付費後自動解鎖
           - 免費：查房／攻略／聊天室／已訂房間
           - 作者區 LINE 聯繫
           - 代查房月費廣告：不會用程式沒關係！代查房月費只要 NT$100，幫你查探索星號房間和積分；代訂房洽詢，LINE 聯繫 @577nxwzp https://lin.ee/96I2R0O
