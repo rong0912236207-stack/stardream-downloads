@@ -1,0 +1,81 @@
+name: Single Paid Line
+on:
+  push:
+    paths: ['.github/workflows/single-paid-line.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 兩站付費只寫一行與怎麼使用三步
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          LINE='付費 NT$100 綁機器開啟全功能，含查房攻略聊天室已訂房間查看付款方式'
+          CANON='✅ '+LINE
+          def clean(s):
+              return re.sub(r'<(p|div|li|span)[^>]*>\s*</\1>','',s)
+          # index.html
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          s=re.sub(r'<li[^>]*>(?:(?!</li>).)*?付費 NT\$100(?:(?!</li>).)*?</li>','',s,flags=re.S)
+          s=s.replace('｜付費 NT$100 綁機器開啟全功能','')
+          s=s.replace('付費 NT$100 綁機器開啟全功能。','')
+          s=re.sub(r'💰\s*付費 NT\$100[^<]*','',s)
+          s,n=re.subn(r'✅\s*付費 NT\$100[^<]*',CANON,s,count=1)
+          assert n==1, 'index canonical not found'
+          # 怎麼使用：下載程式、付費 NT$100 自動解鎖、登入查詢
+          repl=[
+           ('🔐 啟動碼授權','🔐 付費自動解鎖'),
+           ('一台電腦一個啟動碼，輸入一次之後開程式直接用。','付費後自動解鎖全功能，綁定這台機器，之後開程式直接用。'),
+           ('選 Windows 或 Mac 版下載，開啟程式會顯示你的機器碼。','選 Windows、Mac 或安卓版下載，開啟程式。'),
+           ('取得啟動碼','付費 NT$100 自動解鎖'),
+           ('把機器碼傳給客服，並留下 LINE ID 或 Email，即可取得啟動碼。','在程式內付費，付款完成自動解鎖全功能。'),
+           ('把機器碼傳給客服，並留下 LINE ID 或 Email，即可付費 NT$100 自動解鎖。','在程式內付費，付款完成自動解鎖全功能。'),
+           ('輸入啟動碼開始查','登入查詢'),
+           ('收到啟動碼後輸入解鎖，登入自己的會員帳號就能查詢。','登入自己的會員帳號，就能開始查詢。'),
+           ('程式打開會顯示你的機器碼，把機器碼傳給客服，取得啟動碼。','開啟程式付費，付款完成自動解鎖全功能。'),
+           ('程式打開會顯示你的機器碼，把機器碼傳給客服，付費 NT$100 自動解鎖。','開啟程式付費，付款完成自動解鎖全功能。'),
+           ('輸入啟動碼按解鎖，之後這台電腦開程式直接用，不用再打。','解鎖後這台機器開程式直接用。'),
+           ('程式打開會顯示你的機器碼，傳給客服取得啟動碼，輸入解鎖即可。','開啟程式付費，付款完成自動解鎖全功能。'),
+           ('程式打開會顯示你的機器碼，傳給客服付費 NT$100 自動解鎖，輸入解鎖即可。','開啟程式付費，付款完成自動解鎖全功能。'),
+           ('帳號和設定都還在，不用重新輸入啟動碼。','帳號和設定都還在。'),
+           ('啟動碼怎麼取得？','付費後怎麼解鎖？'),
+           ('提供機器碼即可取得啟動碼。','付費啟用有問題，可在此留言洽詢。'),
+           ('提供機器碼即可付費 NT$100 自動解鎖。','付費啟用有問題，可在此留言洽詢。'),
+          ]
+          for a,b in repl: s=s.replace(a,b)
+          # 其餘含舊流程的句子整句拿掉
+          s=re.sub(r'[^<>。？]*(?:啟動碼|機器碼)[^<>。？]*[。？]','',s)
+          s=clean(s); p.write_text(s,encoding='utf-8')
+          print('index NT$100 count',s.count('NT$100'))
+          for m in re.finditer(r'NT\$100|啟動碼|機器碼',s): print(repr(s[max(0,m.start()-60):m.start()+80]))
+          assert LINE in s and '付費 NT$100 自動解鎖' in s and '登入查詢' in s and '下載程式' in s
+          assert s.count('NT$100')==2, s.count('NT$100')
+          assert '啟動碼' not in s and '機器碼' not in s
+          assert '免費使用' not in s and '代查房月費' not in s
+          # guide.html
+          p=pathlib.Path('guide.html'); s=p.read_text(encoding='utf-8')
+          s,n=re.subn(r'——付費 NT\$100[^<]*','<br>'+CANON,s,count=1)
+          assert n==1, 'guide heading not found'
+          s=re.sub(r'免費：查房、攻略、聊天室、已訂房間[^<]*','',s)
+          s=re.sub(r'含查看港務費能不能用積分抵扣[^<]*','',s)
+          s=re.sub(r'✅\s*付費 NT\$100[^<]*','',s)
+          s=re.sub(r'🔓\s*含查看港務費積分抵扣[^<]*','',s)
+          s=re.sub(r'[^<>。？]*(?:啟動碼|機器碼)[^<>。？]*[。？]','',s)
+          s=clean(s); p.write_text(s,encoding='utf-8')
+          print('guide NT$100 count',s.count('NT$100'))
+          for m in re.finditer(r'NT\$100|啟動碼|機器碼',s): print(repr(s[max(0,m.start()-60):m.start()+80]))
+          assert s.count('NT$100')==1 and LINE in s
+          assert '免費：查房' not in s and '代查房月費' not in s and '啟動碼' not in s
+          print('OK single paid line both sites + howto 3 steps')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html guide.html
+          git diff --cached --quiet || git commit -m '付費只寫一行，怎麼使用改三步拿掉啟動碼'
+          git push
