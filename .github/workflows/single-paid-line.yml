@@ -19,8 +19,9 @@ jobs:
           def clean(s):
               return re.sub(r'<(p|div|li|span)[^>]*>\s*</\1>','',s)
           p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
-          s=re.sub(r'💰\s*付費 NT\$100[^<]*','',s)
-          s,n=re.subn(r'✅\s*付費 NT\$100[^<]*',CANON,s,count=1)
+          s=re.sub(r'💰(?:\s|<[^>]+>)*付費 NT\$100[^<]*','',s)
+          s,n=re.subn(r'付費 NT\$100 綁機器開啟全功能：查房[^<]*',LINE,s,count=1)
+          print('canonical sub',n)
           assert n==1, 'index canonical not found'
           s=re.sub(r'<li[^>]*>(?:(?!</li>).)*?</li>',lambda m:'' if ('付費 NT$100' in m.group(0) and LINE not in m.group(0)) else m.group(0),s,flags=re.S)
           s=s.replace('｜付費 NT$100 綁機器開啟全功能','')
@@ -55,11 +56,12 @@ jobs:
           assert '免費使用' not in s and '代查房月費' not in s
           p=pathlib.Path('guide.html'); s=p.read_text(encoding='utf-8')
           s,n=re.subn(r'——付費 NT\$100[^<]*','<br>'+CANON,s,count=1)
+          print('guide heading sub',n)
           assert n==1, 'guide heading not found'
           s=re.sub(r'免費：查房、攻略、聊天室、已訂房間[^<]*','',s)
           s=re.sub(r'含查看港務費能不能用積分抵扣[^<]*','',s)
-          s=re.sub(r'✅\s*付費 NT\$100[^<]*','',s)
-          s=re.sub(r'🔓\s*含查看港務費積分抵扣[^<]*','',s)
+          s=re.sub(r'✅(?:\s|<[^>]+>)*付費 NT\$100[^<]*','',s)
+          s=re.sub(r'🔓(?:\s|<[^>]+>)*含查看港務費積分抵扣[^<]*','',s)
           s=re.sub(r'[^<>。？]*(?:啟動碼|機器碼)[^<>。？]*[。？]','',s)
           s=clean(s); p.write_text(s,encoding='utf-8')
           print('guide NT$100 count',s.count('NT$100'))
