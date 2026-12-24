@@ -11,18 +11,18 @@ jobs:
     steps:
       - name: Download release assets from build repo
         run: |
-          curl -fL -o StarDreamCabin-v1.8.23.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.23/StarDreamCabin-v1.8.23.exe
-          ls -lh StarDreamCabin-v1.8.23.exe
+          curl -fL -o StarDreamCabin-v1.8.25.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.25/StarDreamCabin-v1.8.25.exe
+          ls -lh StarDreamCabin-v1.8.25.exe
       - name: Create release
         run: |
           cat > notes.md <<'EOF'
-          ## v1.8.23 更新內容
+          ## v1.8.25 更新內容（20秒版）
           - 付費 NT$100 綁機器開啟全功能，含查房攻略聊天室已訂房間查看付款方式
           - 怎麼使用：下載程式、付費 NT$100 自動解鎖、登入查詢
           - 不會用程式沒關係！幫你查探索星號房間和積分；代查房代訂房費用洽詢。LINE 聯繫 @577nxwzp https://lin.ee/96I2R0O
           - 攻略：https://rong0912236207-stack.github.io/stardream-downloads/guide.html
           ## 下載
-          - Windows：StarDreamCabin-v1.8.23.exe
+          - Windows：StarDreamCabin-v1.8.25.exe
           - Mac 版打包中
           EOF
-          gh release create v1.8.23 StarDreamCabin-v1.8.23.exe -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.23" -F notes.md || gh release upload v1.8.23 StarDreamCabin-v1.8.23.exe -R rong0912236207-stack/stardream-downloads --clobber
+          gh release create v1.8.25 StarDreamCabin-v1.8.25.exe -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.25" -F notes.md || gh release upload v1.8.25 StarDreamCabin-v1.8.25.exe -R rong0912236207-stack/stardream-downloads --clobber
