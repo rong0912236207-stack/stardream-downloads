@@ -14,7 +14,7 @@ jobs:
       - name: Update versions
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           pairs = [('v1.8.23','v1.8.25'),('1.8.23','1.8.25'),('v3.27','v3.29'),('3.27','3.29'),('v3.25','v3.29')]
           for name in ['index.html','guide.html','update.json']:
               p = pathlib.Path(name); s = p.read_text(encoding='utf-8')
@@ -22,10 +22,17 @@ jobs:
                   s = s.replace(a,b)
               if name == 'update.json':
                   s = s.replace('"3.25"', '"3.29"')
+                  s = s.replace('安卓版 v3.29 同步上架，', '')
+              if name == 'index.html':
+                  s, n = re.subn(r'<section[^>]*>(?:(?!</section>).)*?安卓版下載.*?</section>', '', s, flags=re.S)
+                  print('removed android section', n)
+                  for a,b in [('電腦版／安卓版','電腦版'),('Windows / Mac 電腦版｜安卓版','Windows / Mac 電腦版'),('選 Windows、Mac 或安卓版下載','選 Windows 或 Mac 版下載')]:
+                      s = s.replace(a,b)
               p.write_text(s, encoding='utf-8')
               print(name, 'ok')
           idx = pathlib.Path('index.html').read_text(encoding='utf-8')
-          assert 'v1.8.25' in idx and 'v3.29' in idx, 'versions missing'
+          assert 'v1.8.25' in idx, 'desktop version missing'
+          assert '安卓' not in idx and 'APK' not in idx, 'android still on site'
           PY
       - name: Commit
         run: |
@@ -33,5 +40,5 @@ jobs:
           git config user.email github-actions@github.com
           git add index.html guide.html update.json
           git diff --cached --stat
-          git diff --cached --quiet || git commit -m '桌面 v1.8.25、安卓 v3.29 上站（20秒版）'
+          git diff --cached --quiet || git commit -m '網站拿掉手機版，只留桌面版 v1.8.25'
           git push
