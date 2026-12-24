@@ -12,7 +12,8 @@ jobs:
       - name: Download release assets from build repo
         run: |
           curl -fL -o StarDreamCabin-v1.8.25.exe https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.25/StarDreamCabin-v1.8.25.exe
-          ls -lh StarDreamCabin-v1.8.25.exe
+          curl -fL -o StarDreamCabin-v1.8.25.dmg https://github.com/rong0912236207-stack/stardream-build/releases/download/v1.8.25/StarDreamCabin-v1.8.25.dmg
+          ls -lh StarDreamCabin-v1.8.25.exe StarDreamCabin-v1.8.25.dmg
       - name: Create release
         run: |
           cat > notes.md <<'EOF'
@@ -23,6 +24,7 @@ jobs:
           - 攻略：https://rong0912236207-stack.github.io/stardream-downloads/guide.html
           ## 下載
           - Windows：StarDreamCabin-v1.8.25.exe
-          - Mac 版打包中
+          - Mac：StarDreamCabin-v1.8.25.dmg
           EOF
-          gh release create v1.8.25 StarDreamCabin-v1.8.25.exe -R rong0912236207-stack/stardream-downloads --title "小新郵輪助手電腦版 v1.8.25" -F notes.md || gh release upload v1.8.25 StarDreamCabin-v1.8.25.exe -R rong0912236207-stack/stardream-downloads --clobber
+          gh release upload v1.8.25 StarDreamCabin-v1.8.25.exe StarDreamCabin-v1.8.25.dmg -R rong0912236207-stack/stardream-downloads --clobber
+          gh release edit v1.8.25 -R rong0912236207-stack/stardream-downloads -F notes.md
