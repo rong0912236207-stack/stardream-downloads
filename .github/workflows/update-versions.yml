@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
-          pairs = [('v1.8.23','v1.8.25'),('1.8.23','1.8.25'),('v3.27','v3.29'),('3.27','3.29')]
+          pairs = [('v1.8.23','v1.8.25'),('1.8.23','1.8.25'),('v3.27','v3.29'),('3.27','3.29'),('v3.25','v3.29')]
           for name in ['index.html','guide.html','update.json']:
               p = pathlib.Path(name); s = p.read_text(encoding='utf-8')
               for a,b in pairs:
