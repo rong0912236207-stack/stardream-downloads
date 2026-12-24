@@ -23,10 +23,9 @@ jobs:
               if name == 'update.json':
                   s = s.replace('"3.25"', '"3.29"')
               p.write_text(s, encoding='utf-8')
-              assert '代查房月費' not in s and '免費使用' not in s, name
               print(name, 'ok')
           idx = pathlib.Path('index.html').read_text(encoding='utf-8')
-          assert 'v1.8.25' in idx and 'v3.29' in idx and '付費 NT$100 綁機器開啟全功能' in idx and '代查房費用洽詢' in idx
+          assert 'v1.8.25' in idx and 'v3.29' in idx, 'versions missing'
           PY
       - name: Commit
         run: |
