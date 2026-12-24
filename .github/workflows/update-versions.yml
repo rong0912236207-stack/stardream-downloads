@@ -15,16 +15,18 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
-          pairs = [('v1.8.21','v1.8.22'),('1.8.21','1.8.22'),('v3.23','v3.24'),('3.23','3.24')]
+          pairs = [('v1.8.23','v1.8.25'),('1.8.23','1.8.25'),('v3.27','v3.29'),('3.27','3.29')]
           for name in ['index.html','guide.html','update.json']:
               p = pathlib.Path(name); s = p.read_text(encoding='utf-8')
               for a,b in pairs:
                   s = s.replace(a,b)
+              if name == 'update.json':
+                  s = s.replace('"3.25"', '"3.29"')
               p.write_text(s, encoding='utf-8')
               assert '代查房月費' not in s and '免費使用' not in s, name
               print(name, 'ok')
           idx = pathlib.Path('index.html').read_text(encoding='utf-8')
-          assert 'v1.8.22' in idx and 'v3.24' in idx and '付費 NT$100 綁機器開啟全功能' in idx and '代查房費用洽詢' in idx
+          assert 'v1.8.25' in idx and 'v3.29' in idx and '付費 NT$100 綁機器開啟全功能' in idx and '代查房費用洽詢' in idx
           PY
       - name: Commit
         run: |
@@ -32,5 +34,5 @@ jobs:
           git config user.email github-actions@github.com
           git add index.html guide.html update.json
           git diff --cached --stat
-          git diff --cached --quiet || git commit -m '桌面 v1.8.22、安卓 v3.24 上站，代查費用洽詢'
+          git diff --cached --quiet || git commit -m '桌面 v1.8.25、安卓 v3.29 上站（20秒版）'
           git push
