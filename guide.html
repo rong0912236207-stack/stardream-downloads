@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer;min-height:48px}
 /* hero */
 .hero{margin:16px auto 0;max-width:1080px;padding:0 16px}
 .hero-card{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:2px solid #fff}
-.hero-card img{width:100%;aspect-ratio:21/10;object-fit:cover}
+.hero-card img{width:100%;height:auto;display:block}
 .hero-body{padding:26px 26px 30px;text-align:center}
 .eyebrow{display:inline-block;background:var(--pink-soft);color:var(--pink-dark);font-weight:900;padding:6px 18px;border-radius:999px;font-size:.92em}
 h1{font-size:2.35em;line-height:1.25;margin:14px 0 8px;font-weight:900;letter-spacing:.01em}
@@ -71,7 +71,7 @@ section{margin-top:38px;scroll-margin-top:118px}
 .grid > .card > .tag + h3{margin-top:10px}
 .grid.c2{grid-template-columns:repeat(2,1fr)}
 .grid.c3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:820px){.grid.c2,.grid.c3{grid-template-columns:1fr} h1{font-size:1.85em} .hero-card img{aspect-ratio:16/10} .card{padding:22px 20px} section{scroll-margin-top:168px}}
+@media(max-width:820px){.grid.c2,.grid.c3{grid-template-columns:1fr} h1{font-size:1.85em}  .card{padding:22px 20px} section{scroll-margin-top:168px}}
 
 .tag{display:inline-block;font-weight:900;font-size:.86em;padding:3px 14px;border-radius:999px;background:var(--green-soft);color:var(--green);vertical-align:middle}
 .tag.pay{background:var(--gold-soft);color:var(--gold)}
