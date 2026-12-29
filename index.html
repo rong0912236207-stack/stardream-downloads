@@ -1,879 +1,120 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
-<title>小新郵輪助手</title>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小新郵輪助手電腦版＋安卓版｜查房間、扣分、付款方式</title>
+<meta name="description" content="小新郵輪助手電腦版＋安卓版：查詢各港口航程、房型與客房積分扣分、港務費付款方式。Windows / Mac / 安卓。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小新郵輪助手電腦版＋安卓版｜查房間、扣分、付款方式">
+<meta property="og:description" content="小新郵輪助手電腦版＋安卓版：查詢各港口航程、房型與客房積分扣分、港務費付款方式。Windows / Mac / 安卓。">
+<meta property="og:url" content="https://rong0912236207-stack.github.io/stardream-downloads/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="小新郵輪助手電腦版＋安卓版｜查房間、扣分、付款方式">
+<meta name="twitter:description" content="小新郵輪助手電腦版＋安卓版：查詢各港口航程、房型與客房積分扣分、港務費付款方式。Windows / Mac / 安卓。">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;background:linear-gradient(160deg,#fff8ec 0%,#eaf6ff 55%,#ffeef5 100%);color:#263238;font-size:17px;line-height:1.55;min-height:100vh}
-header{background:linear-gradient(90deg,#7ec8f7,#a8dcff 45%,#ffc7dd);padding:20px 26px;font-size:30px;font-weight:800;color:#123a5c;letter-spacing:1px;border-bottom:4px solid #fff;box-shadow:0 3px 12px rgba(90,140,190,.18)}
-header::before{content:"🚢 "}header::after{content:" ✨";font-size:22px}
-nav{display:flex;gap:8px;background:rgba(255,255,255,.85);padding:10px 16px;flex-wrap:wrap;position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
-nav button{border:2px solid #d6ecfa;background:#fff;padding:10px 22px;font-size:18px;font-weight:700;color:#3d6b8f;border-radius:999px;cursor:pointer;transition:all .15s}
-nav button:hover{background:#eaf6ff;transform:translateY(-1px)}
-nav button.on{background:linear-gradient(90deg,#4aa8e8,#ff9ec4);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(255,158,196,.45)}
-main{padding:18px;max-width:1120px;margin:auto}
-section{display:none}section.on{display:block}
-.card{background:#fff;border:2px solid #eef4fa;border-radius:22px;padding:20px 22px;margin:14px 0;box-shadow:0 6px 18px rgba(90,140,190,.12)}
-.card h2{margin:2px 0 12px;font-size:24px;color:#1565a8}
-.card h3{color:#1565a8}
-#results .card{border-left:8px solid #7ec8f7;border-radius:20px;padding:22px 24px;margin:16px 0;box-shadow:0 8px 24px rgba(90,140,190,.16);border-top:1px solid #eef4fa;border-right:1px solid #eef4fa;border-bottom:1px solid #eef4fa}
-#results .card:nth-child(even){border-left-color:#ff9ec4}
-#bookings .card{border-left:8px solid #ffd166}
-.btn{background:linear-gradient(90deg,#4aa8e8,#2f8fd6);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;margin:6px 4px;box-shadow:0 4px 12px rgba(74,168,232,.4);transition:all .15s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(74,168,232,.5)}
-.btn2{background:#fff0f6;color:#c2185b;border:2px solid #ffc7dd;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 4px;transition:all .15s}
-.btn2:hover{background:#ffe0ee}
-select,input[type=text],input[type=password],input:not([type]){font-size:17px;padding:10px 14px;margin:6px 4px;border:2px solid #d6ecfa;border-radius:14px;background:#fffdf7;color:#263238}
-select:focus,input:focus{outline:none;border-color:#ff9ec4;box-shadow:0 0 0 3px #ffe0ee}
-input[type=checkbox]{width:20px;height:20px;accent-color:#ff7fb0;vertical-align:-4px}
-label{font-weight:700;color:#3d6b8f}
-#ports label{display:inline-block;background:#eaf6ff;border:2px solid #bfe3fa;border-radius:999px;padding:6px 16px;margin:4px;cursor:pointer}
-#ports label:has(input:checked){background:#ffe0ee;border-color:#ff9ec4;color:#c2185b}
-.date{font-size:23px;font-weight:800;color:#263238}
-.itin{color:#0d5aa6;font-weight:800;font-size:19px;margin:4px 0}
-.terminal{display:block;width:fit-content;background:#e3f2fd;border:1.5px solid #90caf9;color:#0d5aa6;border-radius:999px;padding:3px 14px;margin:4px 0 6px;font-weight:800;font-size:17px}
-.cabin{display:inline-block;background:#f2f8fd;border:1.5px solid #d6ecfa;color:#37474f;border-radius:999px;padding:4px 14px;margin:4px 4px 4px 0;font-weight:700}
-.palace{display:inline-block;background:#f3e5f5;border:1.5px solid #ce93d8;color:#8c00bf;border-radius:999px;padding:4px 14px;margin:4px 4px 4px 0;font-weight:800}
-.exec{display:inline-block;background:#fff8e1;border:1.5px solid #ffd166;color:#a86a00;border-radius:999px;padding:4px 14px;margin:4px 4px 4px 0;font-weight:800}
-.credits{color:#d81b3a;font-weight:800;font-size:23px;margin-top:8px}
-.charge{color:#9c5700;font-weight:800;font-size:18px}
-.pay{color:#14823c;font-weight:800;margin-top:8px;background:#e8f8ee;border-radius:14px;padding:8px 14px;display:inline-block;white-space:pre-line;line-height:1.7;text-align:left}
-webview{width:100%;height:72vh;background:#fff;border:2px solid #d6ecfa;border-radius:22px;overflow:hidden}
-#status{color:#1565a8;font-weight:700;margin:10px 4px;min-height:26px}
-#resultHead{color:#c2185b;font-size:21px}
-#account{font-size:19px;line-height:1.8}
-#updateBar{display:none;background:#fff7d6;border-bottom:3px solid #ffd166;color:#6b4e00;padding:14px 22px;font-size:17px;font-weight:700}
-#updateBar .btn{background:linear-gradient(90deg,#ffb300,#ff8f00);box-shadow:0 4px 12px rgba(255,179,0,.4)}
-#lock{position:fixed;inset:0;background:linear-gradient(160deg,#fff8ec,#eaf6ff 55%,#ffeef5);z-index:99;display:none;align-items:center;justify-content:center}
-#lock .box{background:#fff;border:3px solid #ffe0ee;border-radius:28px;padding:34px;max-width:500px;width:92%;box-shadow:0 12px 36px rgba(255,158,196,.35);text-align:center}
-#lock h2{font-size:30px;color:#1565a8;margin:4px 0}
-#lock h2::before{content:"🚢 "}
-#machineCode{font-size:28px;font-weight:800;letter-spacing:2px;margin:12px;background:#eaf6ff;border:2px dashed #7ec8f7;border-radius:16px;padding:12px;color:#0d5aa6}
-#actCode{font-size:21px;text-align:center;letter-spacing:2px;width:92%}
-#lockErr{color:#d81b3a;font-weight:800;min-height:24px}
-#savedList button,#settingsAccounts button{margin:4px}
-#progressWrap{display:none;background:#eaf6ff;border:2px solid #bfe3fa;border-radius:16px;padding:12px 16px;margin:10px 0}
-#progressBar{height:22px;background:#fff;border-radius:999px;overflow:hidden;border:1px solid #bfe3fa}
-#progressFill{height:100%;width:0%;background:linear-gradient(90deg,#4aa8e8,#ff9ec4);transition:width .5s ease}
-#dateFilter label{display:inline-block;background:#fff7fb;border:2px solid #ffc7dd;border-radius:999px;padding:4px 14px;margin:3px;cursor:pointer;font-weight:700}
-.bookedTag{display:inline-block;background:#fff3cd;border:2px solid #ffd166;color:#7a5200;border-radius:999px;padding:3px 16px;font-weight:900;margin:4px 0}
-.checkedTag{display:inline-block;background:#e8f8ee;border:1.5px solid #7bd88f;color:#14823c;border-radius:999px;padding:2px 14px;font-weight:800;margin-left:8px}
-.occ{color:#6a4c93;font-weight:800}
-.itinBox{background:#f7fbff;border:2px solid #d6ecfa;border-radius:16px;padding:14px 16px;margin:10px 0;overflow-x:auto}
-.itinTitle{font-weight:900;color:#1565a8;font-size:19px;margin-bottom:8px}
-.itinNote{background:#fff7d6;border:1.5px solid #ffd166;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700;color:#6b4e00}
-.itinTable{border-collapse:collapse;width:100%;min-width:560px}
-.itinTable th,.itinTable td{border:1px solid #d6ecfa;padding:8px 10px;text-align:left;vertical-align:top;font-size:16px}
-.itinTable th{background:#eaf6ff;color:#1565a8}
-.pierHead{font-weight:800;color:#c2185b;margin-top:4px}
-.pier{font-size:15px;color:#37474f;margin-top:2px}
-.pierAddr{color:#607d8b}
-.itinSrc{color:#666;font-size:14px;margin-top:8px}
-.passBox{display:none;background:#fff7fb;border:2px solid #ffc7dd;border-radius:16px;padding:12px 16px;margin:10px 0;font-size:18px;line-height:1.7}
-.sailingRow{padding:8px 0;border-bottom:1px dashed #d6ecfa}
-#keelungSailings{max-height:72vh;overflow-y:auto;padding-right:6px}
-.homeSrc{color:#666;font-size:15px;margin:6px 0;line-height:1.6}
-.homeCount{font-weight:900;color:#c2185b;font-size:19px;margin:4px 0}
-</style></head><body>
-<div id="unlock" style="display:flex;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:90%;text-align:center;font-size:18px;line-height:1.6">
-<h2>小新郵輪助手 NT$100</h2><p style='text-align:left'>🔓 付費 NT$100 一次，綁定這台機器，開啟後所有功能都能使用：查房間、攻略、聊天室、已訂房間、查看付款方式（看港務費能不能用客房積分抵扣、扣幾分、實際金額）。</p>
-<p><b>付費 NT$100 一次即可一直使用，不是月費；綁定這台機器，付費即解鎖全部功能</b>，付完自動開啟，不用打任何碼。<br>支援信用卡／Apple Pay。</p>
-<p style="color:#c81e1e">⚠️ 查看付款方式一次查一個：查完一個要等 10 秒倒數完，才能再點下一個，避免官網擋住。</p>
-<button class="btn" onclick="startPay()">付費 NT$100 一次綁定這台機器，解鎖全部功能（信用卡／Apple Pay）</button>
-<p id="unlockMsg">正在確認這台機器是否已付費…</p>
-<button class="btn2" onclick="checkUnlock(true)">重新檢查</button>
-<button class="btn2" onclick="window.open('https://lin.ee/96I2R0O')">LINE 聯繫作者 @577nxwzp</button><p style='background:#fff7fb;border-radius:12px;padding:10px'>不會用程式沒關係！幫你查探索星號房間和積分；代查首次免費，代訂費用洽詢，LINE聯繫 @577nxwzp</p>
-<details><summary>已有啟動碼</summary><div>機器碼 <span id="machineCode2"></span></div><input id="actCode2" placeholder="輸入啟動碼"><button class="btn2" onclick="doActivate2()">啟動</button></details>
-
-</div></div>
-<div id="lock" style="display:none!important"><div class="box"><h2>小新郵輪助手</h2><p>此程式需要授權才能使用。<br>請把下面機器碼傳給作者，取得啟動碼後輸入。</p><div>機器碼</div><div id="machineCode">讀取中…</div><button class="btn2" onclick="copyMachine()">複製機器碼</button><p><input id="actCode" placeholder="輸入啟動碼 XXXX-XXXX-XXXX-XXXX"></p><div id="lockErr"></div><button class="btn" onclick="doActivate()">啟動</button><p style="color:#666">作者：小新・版本：v1.8.25 電腦版</p></div></div>
-<header>小新郵輪助手</header>
-<div id="updateBar"><span id="updateText"></span>
-<button class="btn" id="updateBtn" onclick="downloadUpdate()">立即更新</button>
-<button class="btn2" onclick="dismissUpdate()">稍後再說</button>
-<div id="updateHint" style="font-size:14px;margin-top:4px">更新不是強制：不更新也能照常使用。按「立即更新」會自動下載、覆蓋並重新開啟，啟動碼和已儲存帳號都還在；按「稍後再說」這個版本就不會再提醒，想更新時到設定按「檢查更新」。</div></div>
-<nav id="tabs"></nav>
-<main>
-<div id="status"></div>
-<section id="tab-home"><div class="card"><h2>首頁</h2><div id="account">尚未讀取帳戶資料，請先到「登入」登入。</div>
-<button class="btn" onclick="refreshAccount()">重新整理帳戶資料</button>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:#24324a;background:linear-gradient(180deg,#fff6e8,#eaf4ff 45%,#ffeef5);line-height:1.7}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}
+.hero{text-align:center;padding:54px 22px 40px;background:rgba(255,255,255,.82);border-radius:32px;box-shadow:0 16px 40px rgba(60,90,160,.14);margin-top:22px}
+.ship{font-size:64px;line-height:1}h1{font-size:clamp(32px,6vw,54px);margin:14px 0 6px;color:#174ea6}.sub{font-size:20px;color:#5b6b84;margin:0}
+.price{display:inline-block;margin:24px 0 6px;background:#fff1f5;color:#d81b60;border:2px solid #ffc2d4;padding:8px 22px;border-radius:999px;font-size:22px;font-weight:800}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:19px;padding:15px 30px;border-radius:999px;box-shadow:0 8px 20px rgba(40,90,180,.22)}
+.win{background:linear-gradient(135deg,#2f7de1,#7b5cff);color:#fff}.mac{background:#fff;color:#174ea6;border:2px solid #bcd6ff}
+.note{color:#6b7a90;font-size:15px}
+section{background:rgba(255,255,255,.9);border-radius:28px;padding:30px 28px;margin-top:24px;box-shadow:0 10px 28px rgba(60,90,160,.10)}
+h2{margin:0 0 18px;color:#174ea6;font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#f4f9ff;border:1px solid #dbeafe;border-radius:20px;padding:18px}.card b{color:#174ea6;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:#fff8ec;border:1px solid #ffe2ae;border-radius:20px;padding:20px;text-align:center}
+.num{width:46px;height:46px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#ffb020,#ff7ab6);color:#fff;font-size:24px;font-weight:900;line-height:46px}
+details{border-bottom:1px solid #e5edf7;padding:14px 2px}summary{cursor:pointer;font-weight:800;color:#24324a}
+footer{text-align:center;color:#6b7a90;padding:30px 10px;font-size:15px}a{color:#174ea6}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero">
+<div class="ship">🚢✨</div>
+<h1>小新郵輪助手電腦版＋安卓版</h1>
+<p class="sub">查房間、看扣分、查港務費能不能用積分抵<br>不用一頁一頁慢慢點，航程一次看清楚</p>
+<div class="price">Windows / Mac 電腦版</div>
+<div class="btns">
+<a class="btn win" href="https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.25/StarDreamCabin-v1.8.25.exe">⬇ Windows 版下載</a>
+<a class="btn mac" href="https://github.com/rong0912236207-stack/stardream-downloads/releases/download/v1.8.25/StarDreamCabin-v1.8.25.dmg">⬇ Mac 版下載</a>
+<a class="btn win" href="https://rong0912236207-stack.github.io/stardream-downloads/xiaoxin-android-v3.41.apk">⬇ 安卓版下載 v3.41</a>
 </div>
-<div class="card"><h2>⚓ 基隆航班（官網目前開放航程）</h2><div id="keelungSailings">正在讀取官網目前開放航程…</div>
-<button class="btn2" id="homeRefreshBtn" onclick="loadHomeSailings(true)">重新整理航班（抓官網最新）</button></div>
-<div class="card">說明：本程式為非官方查詢工具，結果僅供參考，請以官方網站為準。查詢只讀取資料，不會訂房或付款。</div></section>
-<section id="tab-scan"><div class="card"><h2>查房間</h2>
-<div id="ports">先登入，再按掃描目前港口，選單才會出現。</div>
-<button class="btn2" onclick="refreshPorts()">掃描目前港口</button><br>
-人數 <select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
-掃描未來 <select id="months"><option>1</option><option>2</option><option selected>3</option></select> 個月
-扣分上限 <select id="maxc"><option value="0">全部</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-<label><input type="checkbox" id="weekend">只看週五六日</label><br>
-<button class="btn" id="scanBtn" onclick="startScan()">開始掃描</button>
-<button class="btn2" id="stopBtn" onclick="stopScan()" style="display:none;background:#ffe0e0;border-color:#ff9e9e;color:#b71c1c">■ 停止掃描</button>
-<button class="btn2" onclick="exportResults()">📋 一次分享全部結果（複製文字，貼到 LINE 傳送）</button>
-<button class="btn2" onclick="shareImage()">🖼️ 一次分享全部圖片（PNG 圖片檔）</button>
-<div id="progressWrap"><div id="progressText" style="font-weight:800;color:#1565a8">掃描中…</div><div id="progressBar"><div id="progressFill"></div></div></div>
-<div id="historyBox"></div>
-<div id="dateFilter"></div>
-<h3 id="resultHead"></h3><div id="results"></div></div></section>
-<section id="tab-guide"><div class="card">免責聲明：攻略為作者整理之非官方資料，僅供參考；設施時間、價格與規則請以船上公告及官方資訊為準。本程式與麗星郵輪、星夢郵輪無隸屬或合作關係。</div>
-<webview id="guideView" allowpopups data-src="https://rong0912236207-stack.github.io/stardream-downloads/guide.html"></webview></section>
-<section id="tab-chat"><webview id="chatView" allowpopups data-src="https://rong0912236207-stack.github.io/stardream-downloads/chat.html"></webview></section>
-<section id="tab-bookings"><div class="card"><h2>訂房</h2>
-<button class="btn" onclick="refreshBookings()">重新整理訂房紀錄</button><div id="bookings"></div></div></section>
-<section id="tab-login"><div class="card"><h2>登入</h2>
-<div id="savedList"></div>
-<p>點已儲存帳號自動填入，再自己完成驗證並按登入。</p></div>
-<webview id="web" data-src="https://sdr.stardreamcruises.com/login" partition="persist:stardream"></webview></section>
-<section id="tab-settings"><div class="card"><h2>設定</h2>
-<h3>已儲存帳號</h3><div id="settingsAccounts"></div>
-<input id="nick" placeholder="暱稱"><input id="mid" placeholder="會員編號"><input id="pin" type="password" placeholder="PIN">
-<button class="btn" onclick="addAccount()">新增帳號</button><br>
-<button class="btn2" onclick="logout()">登出（清除登入狀態）</button><br>
-<button class="btn2" onclick="manualCheckUpdate()">檢查更新</button> <span id="updateCheckResult"></span>
-<p>更新不是強制，不更新也能照常使用；有新版時可以自己決定要不要更新。</p>
-<p>作者：小新<br>版本：v1.8.25 電腦版<br>LINE商家：@577nxwzp https://lin.ee/96I2R0O<br>不會用程式沒關係！幫你查探索星號房間和積分；代查首次免費，代訂費用洽詢，LINE聯繫 @577nxwzp<br>🔓 付費 NT$100 一次綁定這台機器，開啟後所有功能都能使用，包含查房間、攻略、聊天室、已訂房間、查看付款方式（看港務費能不能用客房積分抵扣，不是月費）</p></div></section>
-</main>
-<script>
-const LIB="\n    window.__sd = window.__sd || {};\n    (function (sd) {\n      sd.text = function () {\n        return (document.body && document.body.innerText) ? document.body.innerText : \"\";\n      };\n      sd.norm = function (s) { return (s || \"\").replace(/\\s+/g, \" \").trim(); };\n      sd.firstMatch = function (text, patterns) {\n        for (var i = 0; i < patterns.length; i++) {\n          var m = text.match(patterns[i]);\n          if (m) return m;\n        }\n        return null;\n      };\n      // Ant Design 元件常需要完整滑鼠事件序列才會反應\n      sd.tap = function (el) {\n        if (!el) return false;\n        try { el.scrollIntoView({ block: \"center\" }); } catch (e) {}\n        var types = [\"mousedown\", \"mouseup\", \"click\"];\n        for (var i = 0; i < types.length; i++) {\n          el.dispatchEvent(new MouseEvent(types[i], { bubbles: true, cancelable: true, view: window }));\n        }\n        return true;\n      };\n      // 三個 combobox：0=港口 1=行程 2=人數\n      sd.comboboxes = function () {\n        return document.querySelectorAll('input[role=\"combobox\"]');\n      };\n      sd.selectContainer = function (index) {\n        var input = sd.comboboxes()[index];\n        if (!input) return null;\n        var el = input;\n        for (var i = 0; i < 6 && el; i++) {\n          if (el.classList && el.classList.contains(\"ant-select\")) return el;\n          el = el.parentElement;\n        }\n        return input.parentElement;\n      };\n      // 目前選到的顯示文字（.ant-select-selection-item 的 title 或文字）\n      sd.selectedText = function (index) {\n        var box = sd.selectContainer(index);\n        if (!box) return \"\";\n        var item = box.querySelector(\".ant-select-selection-item\");\n        if (item) return sd.norm(item.getAttribute(\"title\") || item.innerText || \"\");\n        return \"\";\n      };\n      sd.openCombobox = function (index) {\n        var input = sd.comboboxes()[index];\n        if (!input) return false;\n        var box = sd.selectContainer(index);\n        var selector = box ? box.querySelector(\".ant-select-selector\") : null;\n        sd.tap(selector || input);\n        try { input.focus(); } catch (e) {}\n        return true;\n      };\n      // 目前開啟中的下拉選項元素\n      sd.optionEls = function () {\n        var els = document.querySelectorAll(\n          \".ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option\"\n        );\n        if (els.length === 0) {\n          els = document.querySelectorAll(\n            \".ant-select-dropdown:not(.ant-select-dropdown-hidden) [role='option'], \" +\n            \".ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item\"\n          );\n        }\n        return els;\n      };\n      sd.optionText = function (el) {\n        return sd.norm(el.getAttribute(\"title\") || el.innerText || el.textContent || \"\");\n      };\n      sd.optionTexts = function () {\n        var out = [];\n        var els = sd.optionEls();\n        for (var i = 0; i < els.length; i++) {\n          var t = sd.optionText(els[i]);\n          if (t && out.indexOf(t) === -1) out.push(t);\n        }\n        return out;\n      };\n      // 在開啟中的下拉裡依文字點選項。exact=true 需完全相同，否則包含即可。\n      sd.clickOption = function (patterns, exact) {\n        var els = sd.optionEls();\n        var fallback = null;\n        for (var i = 0; i < els.length; i++) {\n          var t = sd.optionText(els[i]);\n          var lower = t.toLowerCase();\n          for (var k = 0; k < patterns.length; k++) {\n            var p = patterns[k].toLowerCase();\n            if (lower === p) { sd.tap(els[i]); return t; }\n            if (!exact && !fallback && lower.indexOf(p) !== -1) fallback = els[i];\n          }\n        }\n        if (fallback) { var ft = sd.optionText(fallback); sd.tap(fallback); return ft; }\n        return null;\n      };\n      sd.closeDropdowns = function () {\n        document.dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"Escape\", bubbles: true }));\n        document.body.dispatchEvent(new MouseEvent(\"mousedown\", { bubbles: true, cancelable: true, view: window }));\n        return true;\n      };\n      // 日期欄位：readonly input，placeholder 選擇日期 / Select Date，或 .ant-picker 內的 input\n      sd.dateInput = function () {\n        var inputs = document.querySelectorAll(\"input\");\n        for (var i = 0; i < inputs.length; i++) {\n          var ph = inputs[i].getAttribute(\"placeholder\") || \"\";\n          if (ph.indexOf(\"選擇日期\") !== -1 || /select date/i.test(ph)) return inputs[i];\n        }\n        var pickerInput = document.querySelector(\".ant-picker input\");\n        if (pickerInput) return pickerInput;\n        for (var j = 0; j < inputs.length; j++) {\n          if (inputs[j].readOnly && inputs[j].getAttribute(\"role\") !== \"combobox\") return inputs[j];\n        }\n        return null;\n      };\n      sd.openCalendar = function () {\n        var input = sd.dateInput();\n        if (!input) return false;\n        var picker = input;\n        for (var i = 0; i < 5 && picker; i++) {\n          if (picker.classList && picker.classList.contains(\"ant-picker\")) break;\n          picker = picker.parentElement;\n        }\n        sd.tap(picker && picker.classList && picker.classList.contains(\"ant-picker\") ? picker : input);\n        try { input.focus(); } catch (e) {}\n        return true;\n      };\n      sd.calendarOpen = function () {\n        return !!document.querySelector(\n          \".ant-picker-dropdown:not(.ant-picker-dropdown-hidden) .ant-picker-cell, .ant-picker-panel .ant-picker-cell\"\n        );\n      };\n      // 日曆上目前月份可選的日期（YYYY-MM-DD）\n      sd.calendarDates = function () {\n        var dates = [];\n        var cells = document.querySelectorAll(\"td.ant-picker-cell[title], .ant-picker-cell[title]\");\n        for (var i = 0; i < cells.length; i++) {\n          var cell = cells[i];\n          var title = cell.getAttribute(\"title\") || \"\";\n          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(title)) continue;\n          var cls = (cell.className || \"\").toString();\n          if (cls.indexOf(\"ant-picker-cell-disabled\") !== -1) continue;\n          // 只收目前顯示月份的格子（in-view），避免上下月殘格重複\n          var anyInView = document.querySelector(\".ant-picker-cell-in-view\");\n          if (anyInView && cls.indexOf(\"ant-picker-cell-in-view\") === -1) continue;\n          if (dates.indexOf(title) === -1) dates.push(title);\n        }\n        dates.sort();\n        return dates;\n      };\n      sd.calendarHeader = function () {\n        var h = document.querySelector(\".ant-picker-header-view, .ant-picker-header\");\n        return h ? sd.norm(h.innerText || \"\") : \"\";\n      };\n      sd.clickCalendarNextMonth = function () {\n        var btn = document.querySelector(\".ant-picker-header-next-btn\");\n        if (btn) { sd.tap(btn); return \"next-btn\"; }\n        var buttons = document.querySelectorAll(\".ant-picker-header button, .ant-picker-panel button\");\n        for (var i = 0; i < buttons.length; i++) {\n          if (sd.norm(buttons[i].innerText || \"\") === \">\") { sd.tap(buttons[i]); return \">\"; }\n        }\n        return null;\n      };\n      sd.pickCalendarDate = function (dateText) {\n        var cells = document.querySelectorAll(\"td.ant-picker-cell[title], .ant-picker-cell[title]\");\n        for (var i = 0; i < cells.length; i++) {\n          if (cells[i].getAttribute(\"title\") === dateText) {\n            var cls = (cells[i].className || \"\").toString();\n            if (cls.indexOf(\"ant-picker-cell-disabled\") !== -1) return \"disabled\";\n            var inner = cells[i].querySelector(\".ant-picker-cell-inner\") || cells[i];\n            sd.tap(inner);\n            return \"clicked\";\n          }\n        }\n        return null;\n      };\n      sd.searchButton = function () {\n        var els = document.querySelectorAll(\"button, input[type=submit], [role=button]\");\n        for (var i = 0; i < els.length; i++) {\n          var t = sd.norm(els[i].innerText || els[i].value || \"\");\n          if (t === \"搜尋\" || /^search$/i.test(t)) return els[i];\n        }\n        return null;\n      };\n      sd.clickByText = function (patterns) {\n        var els = document.querySelectorAll(\"button, a, input[type=submit], [role=button]\");\n        for (var i = 0; i < els.length; i++) {\n          var t = sd.norm(els[i].innerText || els[i].value || \"\");\n          for (var k = 0; k < patterns.length; k++) {\n            if (t.toLowerCase() === patterns[k].toLowerCase() ||\n                t.toLowerCase().indexOf(patterns[k].toLowerCase()) !== -1) {\n              if (els[i].disabled) return \"disabled\";\n              sd.tap(els[i]);\n              return t;\n            }\n          }\n        }\n        return null;\n      };\n    })(window.__sd);\n    ",ACCT="\n    (function () {\n      var sd = window.__sd;\n      var t = sd.text();\n      var lines = t.split(/\\n+/).map(function (x) { return sd.norm(x); }).filter(function (x) { return x; });\n      var result = {};\n      function numberAfter(labelPatterns, maxLines) {\n        for (var i = 0; i < lines.length; i++) {\n          var hit = labelPatterns.some(function (re) { return re.test(lines[i]); });\n          if (!hit) continue;\n          for (var j = i; j < Math.min(lines.length, i + (maxLines || 6)); j++) {\n            var m = lines[j].match(/^([\\d,]+(?:\\.\\d+)?)\\s*(HKD)?$/i);\n            if (m && j > i) return parseFloat(m[1].replace(/,/g, \"\"));\n            if (j > i) {\n              var m2 = lines[j].match(/([\\d,]+(?:\\.\\d+)?)\\s*HKD/i);\n              if (m2) return parseFloat(m2[1].replace(/,/g, \"\"));\n            }\n          }\n        }\n        return null;\n      }\n      var m = t.match(/您擁有\\s*(\\d+)\\s*客房積分/) || t.match(/You have\\s+(\\d+)\\s+Cabin Credits/i);\n      if (m) result.cabinCredits = parseInt(m[1], 10);\n      if (result.cabinCredits === undefined) {\n        var cc = numberAfter([/^客房積分$/, /Cabin Credits/i], 6);\n        if (cc !== null) result.cabinCredits = Math.round(cc);\n      }\n      var rp = numberAfter([/^獎賞積分$/, /Rewards Points/i], 6);\n      if (rp !== null) result.rewardsPoints = rp;\n      var tp = numberAfter([/^等級積分$/, /Tier Points/i], 6);\n      if (tp !== null) result.tierPoints = tp;\n      m = t.match(/歡迎[,，]?\\s*([A-Z][A-Z ]{2,})/) || t.match(/Welcome,\\s*([A-Z][A-Z ]{2,})/i);\n      if (m) result.memberName = sd.norm(m[1]);\n      if (!result.memberName) {\n        for (var i = 0; i < lines.length - 1; i++) {\n          if (/^姓名[:：]?$/.test(lines[i]) || /^Name[:：]?$/i.test(lines[i])) {\n            result.memberName = lines[i + 1].replace(/^[:：]\\s*/, \"\");\n            break;\n          }\n        }\n      }\n      m = t.match(/\\b(Classic|Silver|Gold|Platinum)\\b/i);\n      if (m) result.tier = m[1];      result.debugPath = location.pathname;\n      result.debugLines = lines.slice(0, 40).join(\" | \");\n      return JSON.stringify(result);\n    })();\n    ",PORTSJS="\n(function () {\n  window.__sdPortsResult = null;\n  var API = \"https://backend-prd.b2m.stardreamcruises.com\";\n  function cookie(n){var a=document.cookie.split(\";\");for(var i=0;i<a.length;i++){var p=a[i].trim();if(p.indexOf(n+\"=\")===0)return decodeURIComponent(p.slice(n.length+1));}return null;}\n  var token = cookie(\"SDC-WEB-TOKEN\");\n  var headers = { Accept: \"application/json\", \"Accept-Language\": \"zh-TW\", timezone: \"Asia/Taipei\" };\n  if (token) headers.Authorization = \"Bearer \" + token;\n  fetch(API + \"/customers/list/port?lang=hant&page=1&limit=100\", { headers: headers })\n    .then(function(r){ return r.json(); })\n    .then(function(j){\n      var items = Array.isArray(j) ? j : ((j.data && (j.data.items || j.data)) || j.items || []);\n      if (!Array.isArray(items)) items = [];\n      var names = items.map(function(p){\n        return p.traditional_chinese_name || p.name || p.english_name || p.port_name || p.port_code || \"\";\n      }).filter(function(x){ return x; });\n      window.__sdPortsResult = JSON.stringify(names);\n    })\n    .catch(function(){ window.__sdPortsResult = \"[]\"; });\n  return JSON.stringify({ ok: true });\n})()\n",FAST="\n(function () {\n  var cfg = \\#(configJSON);\n  window.__sdFastResult = null;\n  window.__sdFastProgress = \"快速掃描準備中…\";\n  window.__sdFastCancel = false;\n  var API = \"https://backend-prd.b2m.stardreamcruises.com\";\n  var errors = [];\n  var debug = { tokenFound: false, ports: 0, itineraries: {}, dates: {}, cabinItems: 0, missingCredits: 0, firstCabinKeys: [], attempts: [] };\n  function err(m) { if (errors.length < 20) errors.push(String(m).slice(0, 200)); }\n  function cookie(name) {\n    var parts = document.cookie.split(\";\");\n    for (var i = 0; i < parts.length; i++) {\n      var p = parts[i].trim();\n      if (p.indexOf(name + \"=\") === 0) return decodeURIComponent(p.slice(name.length + 1));\n    }\n    return null;\n  }\n  function setCookie(name, value) {\n    document.cookie = name + \"=\" + encodeURIComponent(value) + \"; domain=.stardreamcruises.com; path=/\";\n  }\n  var token = cookie(\"SDC-WEB-TOKEN\");\n  debug.tokenFound = !!token;\n  var refreshPromise = null;\n  function refresh() {\n    if (refreshPromise) return refreshPromise;\n    var rt = cookie(\"SDC-WEB-REFRESH-TOKEN\");\n    if (!rt) return Promise.resolve(false);\n    refreshPromise = fetch(API + \"/auth/customer/refresh\", {\n      headers: { Authorization: \"Bearer \" + rt, timezone: tz() }\n    }).then(function (r) { return r.json(); }).then(function (j) {\n      var d = (j && j.data) || j || {};\n      if (d.accessToken) {\n        token = d.accessToken;\n        setCookie(\"SDC-WEB-TOKEN\", d.accessToken);\n        if (d.refreshToken) setCookie(\"SDC-WEB-REFRESH-TOKEN\", d.refreshToken);\n        return true;\n      }\n      return false;\n    }).catch(function () { return false; });\n    return refreshPromise;\n  }\n  function tz() {\n    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || \"Asia/Taipei\"; }\n    catch (e) { return \"Asia/Taipei\"; }\n  }\n  function qs(params) {\n    var out = [];\n    for (var k in params) {\n      if (params[k] === undefined || params[k] === null || params[k] === \"\") continue;\n      out.push(encodeURIComponent(k) + \"=\" + encodeURIComponent(params[k]));\n    }\n    return out.length ? \"?\" + out.join(\"&\") : \"\";\n  }\n  function fetchJSON(path, params, retried) {\n    var headers = { timezone: tz(), Accept: \"application/json\", \"Accept-Language\": \"zh-TW\" };\n    if (token) headers.Authorization = \"Bearer \" + token;\n    return fetch(API + path + qs(params), { headers: headers }).then(function (r) {\n      if (r.status === 401 && !retried) {\n        return refresh().then(function (ok) {\n          if (ok) return fetchJSON(path, params, true);\n          throw new Error(path + \" 401\");\n        });\n      }\n      if (!r.ok) throw new Error(path + \" HTTP \" + r.status);\n      return r.json();\n    });\n  }\n  function itemsOf(j) {\n    if (!j) return [];\n    if (Array.isArray(j)) return j;\n    if (Array.isArray(j.items)) return j.items;\n    if (Array.isArray(j.results)) return j.results;\n    var d = j.data;\n    if (Array.isArray(d)) return d;\n    if (d && Array.isArray(d.items)) return d.items;\n    if (d && Array.isArray(d.results)) return d.results;\n    if (d && Array.isArray(d.data)) return d.data;\n    return [];\n  }\n  function metaOf(j) {\n    if (!j) return {};\n    if (j.meta) return j.meta;\n    if (j.data && j.data.meta) return j.data.meta;\n    return {};\n  }\n  function fetchAllPages(path, params) {\n    var all = [];\n    function sig(items) {\n      return items.map(function (it) {\n        return (it && typeof it === \"object\") ? String(it.id !== undefined ? it.id : JSON.stringify(it).slice(0, 80)) : String(it);\n      }).join(\",\");\n    }\n    function next(page, prevSig) {\n      var p = {};\n      for (var k in params) p[k] = params[k];\n      p.page = page;\n      p.limit = 100;\n      return fetchJSON(path, p).then(function (j) {\n        var items = itemsOf(j);\n        var pageObj = (j && j.data && !Array.isArray(j.data)) ? j.data : j;\n        if (pageObj && pageObj.total_port_charge !== undefined) all.__totalPortCharge = pageObj.total_port_charge;\n        if (pageObj && pageObj.currency) all.__currency = pageObj.currency;\n        if (pageObj) { all.__meta = pageObj; }\n        var s = sig(items);\n        if (!items.length || s === prevSig) return all;\n        all = all.concat(items);\n        // 保留 page-level 欄位（concat 會遺失自訂屬性）\n        if (pageObj && pageObj.total_port_charge !== undefined) all.__totalPortCharge = pageObj.total_port_charge;\n        if (pageObj && pageObj.currency) all.__currency = pageObj.currency;\n        if (pageObj) { all.__meta = pageObj; }\n        var meta = metaOf(j);\n        var total = parseInt(meta.totalPages || meta.total_pages || 0, 10) || 0;\n        if (page >= 20) return all;\n        if (total && page >= total) return all;\n        if (!total && items.length < 10) return all;\n        return next(page + 1, s);\n      });\n    }\n    return next(1, null);\n  }\n  function strFields(obj) {\n    var out = [];\n    if (!obj || typeof obj !== \"object\") return out;\n    for (var k in obj) {\n      var v = obj[k];\n      if (typeof v === \"string\" || typeof v === \"number\") out.push(String(v));\n    }\n    return out;\n  }\n  function pickName(obj, keys) {\n    for (var i = 0; i < keys.length; i++) {\n      var v = obj && obj[keys[i]];\n      if (typeof v === \"string\" && v.trim()) return v.trim();\n    }\n    return null;\n  }\n  var ZH = [\"traditional_chinese_name\", \"hant_name\", \"tc_name\", \"name_zh_tw\", \"zh_tw_name\", \"traditional_chinese_port_name\", \"traditional_chinese_cabin_name\"];\n  var EN = [\"english_name\", \"en_name\", \"name\", \"port_name\", \"cabin_name\"];\n  function pool(tasks, limit, fn) {\n    return new Promise(function (resolve) {\n      var idx = 0, active = 0, done = 0;\n      if (!tasks.length) { resolve(); return; }\n      function next() {\n        while (active < limit && idx < tasks.length) {\n          if (window.__sdFastCancel) { resolve(); return; }\n          var t = tasks[idx++];\n          active++;\n          Promise.resolve().then(function () { return fn(t); }).catch(function (e) { err(e && e.message || e); })\n            .then(function () {\n              active--; done++;\n              if (done >= tasks.length) resolve(); else next();\n            });\n        }\n      }\n      next();\n    });\n  }\n  function normDate(s) {\n    var m = String(s).match(/(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);\n    if (!m) return null;\n    function pad(n) { return (n.length < 2 ? \"0\" : \"\") + n; }\n    return m[1] + \"-\" + pad(m[2]) + \"-\" + pad(m[3]);\n  }\n  function datesOf(items) {\n    var out = [];\n    items.forEach(function (it) {\n      if (typeof it === \"string\") { var d = normDate(it); if (d) out.push(d); return; }\n      if (it && typeof it === \"object\") {\n        var v = it.departure_date || it.date || it.departureDate || it.value || it.name;\n        var d2 = v && normDate(v);\n        if (d2) out.push(d2);\n      }\n    });\n    return out;\n  }\n  function collectFields(obj, prefix, depth, acc) {\n    if (!obj || typeof obj !== \"object\" || depth > 3) return acc;\n    for (var k in obj) {\n      var v = obj[k];\n      var key = prefix ? prefix + \".\" + k : k;\n      if (v && typeof v === \"object\" && !Array.isArray(v)) collectFields(v, key, depth + 1, acc);\n      else acc.push({ key: key, leaf: k, value: v });\n    }\n    return acc;\n  }\n  function parseCabin(item) {\n    var fields = collectFields(item, \"\", 0, []);\n    if (!debug.firstCabinKeys.length) debug.firstCabinKeys = fields.map(function (f) { return f.key; }).slice(0, 40);\n    var name = pickName(item, ZH.concat(EN)) || pickName(item.cabin || {}, ZH.concat(EN));\n    var credits = null;\n    var exact = [\"cabin_fare\", \"cabin_credit\", \"cabin_credits\", \"credits\", \"redeem_credit\", \"redeem_credits\", \"points_required\", \"cabin_credits_required\", \"allotment_credit\", \"fare_credit\", \"credit\", \"required_credit\", \"credit_required\"];\n    var i, f;\n    for (i = 0; i < fields.length && credits === null; i++) {\n      f = fields[i];\n      if (exact.indexOf(f.leaf.toLowerCase()) !== -1 && isFinite(parseFloat(f.value))) credits = parseFloat(f.value);\n    }\n    for (i = 0; i < fields.length && credits === null; i++) {\n      f = fields[i];\n      if (/credit|point|redeem/i.test(f.leaf) && !/id$/i.test(f.leaf) && isFinite(parseFloat(f.value)) && typeof f.value !== \"boolean\") credits = parseFloat(f.value);\n    }\n    var portCharge = null, currency = null;\n    for (i = 0; i < fields.length; i++) {\n      f = fields[i];\n      if (portCharge === null && /port.*charge|charge.*port/i.test(f.leaf) && isFinite(parseFloat(f.value))) portCharge = parseFloat(f.value);\n      if (!currency && /^currency(_code)?$/i.test(f.leaf) && typeof f.value === \"string\") currency = f.value;\n    }\n    var offset = null, offsetCredits = null;\n    for (i = 0; i < fields.length; i++) {\n      f = fields[i];\n      if (/port_charge_mode/.test(f.key)) {\n        if (offset === null) offset = false;\n        if (/rwcc_points|cabin_credit/.test(f.leaf) && isFinite(parseFloat(f.value))) {\n          offset = true; offsetCredits = parseFloat(f.value);\n        }\n      }\n    }\n    function fieldVal(re) {\n      for (var i = 0; i < fields.length; i++) {\n        if (re.test(fields[i].leaf)) return fields[i].value;\n      }\n      return null;\n    }\n    return { cabinType: name || \"客房\", cabinCredits: credits, totalPortChargesTWD: portCharge, currency: currency, portOffset: offset, portOffsetCredits: offsetCredits,\n      allotmentId: item.id !== undefined ? item.id : fieldVal(/^cabin_allotment_id$/i),\n      gratuityChargeId: fieldVal(/^gratuity_charge_id$/i) };\n  }\n\n  var offers = [];\n  var checked = 0;\n  var today = new Date(); today.setHours(0, 0, 0, 0);\n  var limitDate = new Date(today.getTime());\n  limitDate.setMonth(limitDate.getMonth() + Math.max(1, cfg.months || 3));\n\n  function run() {\n    window.__sdFastProgress = \"快速掃描：讀取港口…\";\n    return fetchAllPages(\"/customers/list/port\", { lang: \"hant\" }).then(function (ports) {\n      debug.ports = ports.length;\n      var selected = [];\n      cfg.ports.forEach(function (want) {\n        var found = null;\n        ports.forEach(function (p) {\n          if (found) return;\n          var hay = strFields(p).join(\"|\");\n          for (var i = 0; i < want.patterns.length; i++) {\n            if (hay.indexOf(want.patterns[i]) !== -1) { found = p; break; }\n          }\n        });\n        if (found) {\n          selected.push({ raw: want.raw, id: found.id, code: found.port_code || found.code || \"\" });\n        } else if (want.raw === \"Keelung\") selected.push({ raw: want.raw, id: 12, code: \"KEL\" });\n        else if (want.raw === \"Kaohsiung\") selected.push({ raw: want.raw, id: 13, code: \"KHH\" });\n        else err(\"找不到港口 \" + want.raw);\n      });\n      debug.selectedPorts = selected.map(function (s) { return s.raw + \":\" + s.id + \"-\" + s.code; });\n      return pool(selected, 2, function (port) { return scanPort(port); });\n    }).then(function () {\n      var seen = {}, uniq = [];\n      offers.forEach(function (o) {\n        var k = [o.port, o.itinerary, o.departureDate, o.cabinType].join(\"|\");\n        if (!seen[k]) { seen[k] = 1; uniq.push(o); }\n      });\n      window.__sdFastProgress = \"快速掃描完成\";\n      window.__sdFastResult = JSON.stringify({ offers: uniq, checked: checked, errors: errors, debug: debug, cancelled: !!window.__sdFastCancel });\n    }).catch(function (e) {\n      err(e && e.message || e);\n      window.__sdFastResult = JSON.stringify({ offers: offers, checked: checked, errors: errors, debug: debug, cancelled: !!window.__sdFastCancel });\n    });\n  }\n\n  function scanPort(port) {\n    window.__sdFastProgress = \"快速掃描：\" + port.raw + \" 行程…\";\n    var attempts = [\n      { lang: \"hant\", port_id: port.id }\n    ];\n    function tryAttempt(i, acc) {\n      if (i >= attempts.length) return Promise.resolve(acc);\n      return fetchAllPages(\"/customers/list/itinerary\", attempts[i]).then(function (items) {\n        debug.attempts.push(port.raw + \" itinerary#\" + i + \"=\" + items.length);\n        return tryAttempt(i + 1, acc.concat(items));\n      }).catch(function (e) { err(e.message || e); return tryAttempt(i + 1, acc); });\n    }\n    return tryAttempt(0, []).then(function (zhItems) {\n      // 英文名對照（itinerary_name 可能要英文）\n      return fetchAllPages(\"/customers/list/itinerary\", { lang: \"en\", port_id: port.id })\n        .catch(function () { return []; })\n        .then(function (enItems) {\n          var enById = {};\n          enItems.forEach(function (it) { if (it.id !== undefined) enById[it.id] = pickName(it, EN); });\n          var itineraries = zhItems.map(function (it, idx) {\n            return {\n              zh: pickName(it, ZH) || pickName(it, EN),\n              en: (it.id !== undefined && enById[it.id]) || (enItems[idx] && pickName(enItems[idx], EN)) || null\n            };\n          }).filter(function (x) { return x.zh || x.en; });\n          // 去重\n          var seen = {}, uniq = [];\n          itineraries.forEach(function (x) {\n            var k = x.zh || x.en;\n            if (!seen[k]) { seen[k] = 1; uniq.push(x); }\n          });\n          debug.itineraries[port.raw] = uniq.length;\n          return pool(uniq, 1, function (itin) { return scanItinerary(port, itin); });\n        });\n    });\n  }\n\n  function scanItinerary(port, itin) {\n    var names = [];\n    if (itin.zh) names.push(itin.zh);\n    if (itin.en && names.indexOf(itin.en) === -1) names.push(itin.en);\n    function tryName(i, acc, bestName) {\n      if (i >= names.length) return Promise.resolve({ name: bestName || names[0], dates: acc });\n      return fetchAllPages(\"/customers/list/departure-date\", {\n        departure_port: port.id, itinerary_name: names[i], lang: \"hant\"\n      }).then(function (items) {\n        var dates = datesOf(items);\n        debug.attempts.push(port.raw + \"/\" + names[i] + \" dates=\" + dates.length);\n        var merged = acc.slice();\n        dates.forEach(function (d) { if (merged.indexOf(d) === -1) merged.push(d); });\n        return tryName(i + 1, merged, dates.length ? names[i] : bestName);\n      }).catch(function (e) { err(e.message || e); return tryName(i + 1, acc, bestName); });\n    }\n    return tryName(0, [], null).then(function (res) {\n      var dates = res.dates.filter(function (d) {\n        var t = new Date(d + \"T00:00:00\");\n        return t >= today && t <= limitDate;\n      }).sort();\n      debug.dates[port.raw + \"/\" + (itin.zh || itin.en)] = dates.length;\n      window.__sdFastProgress = \"快速掃描：\" + port.raw + \"｜\" + (itin.zh || itin.en) + \"｜\" + dates.length + \" 個日期\";\n      var emptyDates = [];\n      function queryDate(date, name) {\n        return fetchAllPages(\"/customers/cabin-allotment\", {\n          itinerary_name: name, departure_date: date,\n          departure_port: port.id, pax: cfg.passengers, lang: \"hant\"\n        });\n      }\n      return pool(dates, 1, function (date) {\n        if (window.__sdFastCancel) return Promise.resolve();\n        checked++;\n        return new Promise(function (r) { setTimeout(r, 250); })\n          .then(function () { return queryDate(date, res.name); }).then(function (items) {\n          if (!items.length) emptyDates.push(date);\n          debug.cabinItems += items.length;\n          items.forEach(function (item) {\n            var c = parseCabin(item);\n            if (c.cabinCredits === null) debug.missingCredits++;\n            offers.push({\n              port: port.raw,\n              itinerary: itin.zh || itin.en,\n              departureDate: date,\n              cabinType: c.cabinType,\n              cabinCredits: c.cabinCredits === null ? 0 : Math.round(c.cabinCredits),\n              totalPortChargesTWD: c.totalPortChargesTWD !== null ? Math.round(c.totalPortChargesTWD) : (items.__totalPortCharge !== undefined && isFinite(parseFloat(items.__totalPortCharge)) ? Math.round(parseFloat(items.__totalPortCharge)) : null),\n              currency: c.currency || items.__currency || null, portOffset: c.portOffset, portOffsetCredits: c.portOffsetCredits === null ? null : Math.round(c.portOffsetCredits),\n              allotmentId: c.allotmentId, gratuityChargeId: c.gratuityChargeId,\n              itineraryId: items.__meta ? items.__meta.itinerary_id : null,\n              forexId: items.__meta ? items.__meta.forex_conversion_item_id : null,\n              nonMemberSurchargeId: items.__meta ? items.__meta.non_member_surcharge_id : null,\n              recordUpdatedTime: items.__meta ? (items.__meta.record_updated_time || items.__meta.recordUpdatedTime) : null\n            });\n          });\n          window.__sdFastProgress = \"快速掃描中：已查 \" + checked + \" 個航次，找到 \" + offers.length + \" 間房\";\n        }).catch(function (e) { err(e.message || e); emptyDates.push(date); });\n      }).then(function () {\n        // 空結果逐一重查（可能被限流或名稱語言不符），中英文名都試\n        var names = [];\n        if (itin.zh) names.push(itin.zh);\n        if (itin.en && names.indexOf(itin.en) === -1) names.push(itin.en);\n        return pool(emptyDates, 1, function (date) {\n          if (window.__sdFastCancel) return Promise.resolve();\n          function tryName(i) {\n            if (i >= names.length) return Promise.resolve();\n            return new Promise(function (r) { setTimeout(r, 350); })\n              .then(function () { return queryDate(date, names[i]); })\n              .then(function (items) {\n                if (!items.length) return tryName(i + 1);\n                debug.cabinItems += items.length;\n                items.forEach(function (item) {\n                  var c = parseCabin(item);\n                  offers.push({\n                    port: port.raw, itinerary: itin.zh || itin.en, departureDate: date,\n                    cabinType: c.cabinType,\n                    cabinCredits: c.cabinCredits === null ? 0 : Math.round(c.cabinCredits),\n                    totalPortChargesTWD: c.totalPortChargesTWD !== null ? Math.round(c.totalPortChargesTWD) : (items.__totalPortCharge !== undefined && isFinite(parseFloat(items.__totalPortCharge)) ? Math.round(parseFloat(items.__totalPortCharge)) : null),\n                    currency: c.currency || items.__currency || null,\n                    portOffset: c.portOffset,\n                    portOffsetCredits: c.portOffsetCredits === null ? null : Math.round(c.portOffsetCredits),\n                    allotmentId: c.allotmentId, gratuityChargeId: c.gratuityChargeId,\n                    itineraryId: items.__meta ? items.__meta.itinerary_id : null,\n                    forexId: items.__meta ? items.__meta.forex_conversion_item_id : null,\n                    nonMemberSurchargeId: items.__meta ? items.__meta.non_member_surcharge_id : null,\n                    recordUpdatedTime: items.__meta ? (items.__meta.record_updated_time || items.__meta.recordUpdatedTime) : null\n                  });\n                });\n              }).catch(function () { return tryName(i + 1); });\n          }\n          return tryName(0);\n        });\n      });\n    });\n  }\n\n  run();\n  return JSON.stringify({ ok: true, started: true });\n})();\n\n",BOOKJS="\n    (function () {\n      var sd = window.__sd;\n      var t = sd.text();\n      var bookings = [];\n      var re = /\\b([A-Z0-9]{8,10})\\b/g;\n      var matches = [];\n      var m;\n      while ((m = re.exec(t)) !== null) {\n        if (/[A-Z]/.test(m[1]) && /[0-9]/.test(m[1])) {\n          matches.push({ code: m[1], index: m.index });\n        }\n      }\n      var seen = {};\n      for (var i = 0; i < matches.length; i++) {\n        var code = matches[i].code;\n        if (seen[code]) continue;\n        seen[code] = true;\n        var start = matches[i].index;\n        var end = (i + 1 < matches.length) ? matches[i + 1].index : Math.min(t.length, start + 600);\n        var seg = t.substring(start, end);\n        var b = { bookingNumber: code };\n        var dm = seg.match(/(\\d{1,2}[\\/-]\\d{1,2}[\\/-]\\d{4}|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})/g);\n        if (dm && dm.length > 0) b.departureDate = dm[dm.length - 1];\n        var sm = seg.match(/(Completed|Upcoming|Confirmed|Cancelled|Canceled|Pending|Standby|Waitlist|已完成|即將出發|已確認|已取消|候補中|待處理)/i);\n        if (sm) b.status = sm[1];\n        var vm = seg.match(/(Star Navigator|Genting Dream|探索星號|雲頂夢號)/i);\n        if (vm) b.vessel = vm[1];\n        var pm = seg.match(/(Keelung|Kaohsiung|Singapore|Port Klang|Hong Kong|基隆|高雄|新加坡|巴生港|香港)/i);\n        if (pm) b.departingPort = pm[1];\n        var im = seg.match(/((?:探索星號|雲頂夢號)[^\\n]{0,60}|\\d+\\s*晚[^\\n]{0,60}|\\d+\\s*(?:Nights?|N)\\b[^\\n]{0,80}|(?:Star Navigator|Genting Dream)[^\\n]{0,80})/);\n        if (im) b.itinerary = sd.norm(im[1]);\n        bookings.push(b);\n      }\n      return JSON.stringify(bookings);\n    })();\n    ",PAYJS="(function(){\n var offer=\\#(offerJSON);\n var myGen=offer.payGen||0; if(window.__sdPayAbort){try{window.__sdPayAbort();}catch(e){}} window.__sdPayGen=myGen; window.__sdPayResult=null; var curStep=\"開始\"; curStep=curStep; var deadline=Date.now()+45000; function setStep(s){curStep=s;if(window.__sdPayGen===myGen)curStep=s;} function checkDeadline(){if(Date.now()>deadline)throw new Error(\"查付款方式逾時，已自動停止（步驟：\"+curStep+\"）\");}\n var API=\"https://backend-prd.b2m.stardreamcruises.com\";\n function cookie(n){var a=document.cookie.split(\";\");for(var i=0;i<a.length;i++){var p=a[i].trim();if(p.indexOf(n+\"=\")===0)return decodeURIComponent(p.slice(n.length+1));}return null;}\n function setCookie(n,v){document.cookie=n+\"=\"+encodeURIComponent(v)+\"; domain=.stardreamcruises.com; path=/\";}\n var token=cookie(\"SDC-WEB-TOKEN\");\n function tz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||\"Asia/Taipei\";}catch(e){return \"Asia/Taipei\";}}\n function fetchT(url,opt,ms){opt=opt||{};var tm=null;if(window.AbortController){var ac=new AbortController();opt.signal=ac.signal;if(window.__sdPayGen===myGen)window.__sdPayAbort=function(){try{ac.abort();}catch(e){}};tm=setTimeout(function(){try{ac.abort();}catch(e){}},ms||8000);}return fetch(url,opt).then(function(r){if(tm)clearTimeout(tm);return r;},function(e){if(tm)clearTimeout(tm);if(e&&(e.name===\"AbortError\"||/abort/i.test(String(e.message||e))))throw new Error(\"官方回應逾時（\"+curStep+\"），已自動停止，請再點一次\");throw e;});}\n function refresh(){var rt=cookie(\"SDC-WEB-REFRESH-TOKEN\");if(!rt)return Promise.resolve(false);\n  return fetchT(API+\"/auth/customer/refresh\",{headers:{Authorization:\"Bearer \"+rt,timezone:tz()}},8000).then(function(r){return r.json();}).then(function(j){var d=(j&&j.data)||j||{};if(d.accessToken){token=d.accessToken;setCookie(\"SDC-WEB-TOKEN\",d.accessToken);if(d.refreshToken)setCookie(\"SDC-WEB-REFRESH-TOKEN\",d.refreshToken);return true;}return false;}).catch(function(){return false;});}\n function req(method,path,body,retried,skipDeadline){if(!skipDeadline)checkDeadline();\n  var h={Accept:\"application/json\",\"Accept-Language\":\"zh-TW\",timezone:tz()}; if(token)h.Authorization=\"Bearer \"+token;\n  var opt={method:method,headers:h};\n  if(body!==undefined){h[\"Content-Type\"]=\"application/json\";opt.body=JSON.stringify(body);}\n  return fetchT(API+path,opt,8000).then(function(r){\n   return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}\n    if(r.status===401&&!retried)return refresh().then(function(ok){if(ok)return req(method,path,body,true);throw new Error(\"登入已過期，請重新登入\");});\n    if(!r.ok){var msg=(j&&(j.message||j.code))||t.slice(0,120);var er=new Error(path+\" HTTP \"+r.status+\" \"+msg);er.status=r.status;throw er;}\n    return j;});});}\n function itemsOf(j){if(!j)return[];if(Array.isArray(j))return j;if(Array.isArray(j.items))return j.items;var d=j.data;if(Array.isArray(d))return d;if(d&&Array.isArray(d.items))return d.items;return[];}\n function deepVal(o,key,depth){if(!o||typeof o!==\"object\"||depth>7)return null;if(o[key]!==undefined&&o[key]!==null)return o[key];for(var k in o){var v=deepVal(o[k],key,depth+1);if(v!==null)return v;}return null;}\n function findMode(o,depth){if(!o||typeof o!==\"object\"||depth>7)return null;\n  if(o.port_charge_mode&&typeof o.port_charge_mode===\"object\")return o.port_charge_mode;\n  for(var k in o){var v=findMode(o[k],depth+1);if(v)return v;}return null;}\n function qs(p){var out=[];for(var k in p){if(p[k]===undefined||p[k]===null||p[k]===\"\")continue;out.push(encodeURIComponent(k)+\"=\"+encodeURIComponent(p[k]));}return out.length?\"?\"+out.join(\"&\"):\"\";}\n\n\n var sources=[];\n function numVal(v){if(typeof v===\"number\"&&isFinite(v))return v;if(typeof v===\"string\"&&v.trim()!==\"\"&&isFinite(parseFloat(v)))return parseFloat(v);return null;}\n function modeValue(v){\n  if(v===undefined||v===null)return{enabled:false,amount:null,currency:null};\n  if(typeof v===\"boolean\")return{enabled:v,amount:null,currency:null};\n  var n=numVal(v);\n  if(n!==null)return{enabled:n>0,amount:n>0?n:null,currency:null};\n  if(typeof v===\"object\"){\n   var amt=null,cur=v.currency||v.currency_code||null;\n   var keys=[\"amount\",\"value\",\"points\",\"point\",\"credits\",\"credit\",\"charge\",\"total\",\"price\",\"required\",\"needed\"];\n   for(var i=0;i<keys.length&&amt===null;i++)amt=numVal(v[keys[i]]);\n   var en=null;\n   var ekeys=[\"enabled\",\"available\",\"is_available\",\"allow\",\"allowed\",\"status\"];\n   for(var j=0;j<ekeys.length&&en===null;j++){if(typeof v[ekeys[j]]===\"boolean\")en=v[ekeys[j]];}\n   if(en===null)en=amt!==null?amt>0:true;\n   return{enabled:!!en,amount:(amt!==null&&amt>0)?amt:null,currency:cur};\n  }\n  return{enabled:!!v,amount:null,currency:null};\n }\n function findAmount(keys){\n  function walk(o,depth,parentCur){\n   if(!o||typeof o!==\"object\"||depth>7)return null;\n   var cur=o.currency||o.currency_code||parentCur||null;\n   for(var i=0;i<keys.length;i++){\n    if(o[keys[i]]!==undefined){\n     var v=o[keys[i]],n=numVal(v);\n     if(n!==null&&n>0)return{amount:n,currency:cur,field:keys[i]};\n     if(v&&typeof v===\"object\"){var m=numVal(v.amount!==undefined?v.amount:v.value);if(m!==null&&m>0)return{amount:m,currency:v.currency||v.currency_code||cur,field:keys[i]};}\n    }\n   }\n   for(var k in o){var r=walk(o[k],depth+1,cur);if(r)return r;}\n   return null;\n  }\n  for(var s=0;s<sources.length;s++){var hit=walk(sources[s],0,null);if(hit)return hit;}\n  return null;\n }\n function payResult(mode){\n  var credit=modeValue(mode.credit_card),rwcc=modeValue(mode.rwcc_points),genting=modeValue(mode.genting_points);\n  // mode 同層若另有 *_amount 欄位，優先補金額\n  var extra={credit_card:[\"credit_card_amount\",\"credit_card_charge\",\"credit_card_total\"],\n   rwcc_points:[\"rwcc_points_amount\",\"rwcc_point_amount\",\"rwcc_amount\",\"rwcc_credits\"],\n   genting_points:[\"genting_points_amount\",\"genting_point_amount\",\"genting_amount\",\"genting_credits\"]};\n  [[\"credit_card\",credit],[\"rwcc_points\",rwcc],[\"genting_points\",genting]].forEach(function(pair){\n   if(pair[1].amount===null){for(var i=0;i<extra[pair[0]].length;i++){var n=numVal(mode[extra[pair[0]][i]]);if(n!==null&&n>0){pair[1].amount=n;break;}}}\n  });\n  if(credit.amount===null){var ca=findAmount([\"total_port_charge\",\"total_port_charges\",\"port_charge_amount\",\"port_charges_amount\",\"port_charge\",\"port_charges\"]);if(ca){credit.amount=ca.amount;credit.currency=credit.currency||ca.currency||offer.currency||null;credit.field=ca.field;}}\n  if(rwcc.amount===null){var ra=findAmount([\"rwcc_points_amount\",\"rwcc_point_amount\",\"port_charge_rwcc_points\",\"rwcc_credits_required\",\"rwcc_points_required\"]);if(ra){rwcc.amount=ra.amount;rwcc.field=ra.field;}}\n  if(genting.amount===null){var ga=findAmount([\"genting_points_amount\",\"genting_point_amount\",\"port_charge_genting_points\",\"genting_credits_required\",\"genting_points_required\",\"reward_points_amount\",\"rewards_points_amount\"]);if(ga){genting.amount=ga.amount;genting.currency=genting.currency||ga.currency;genting.field=ga.field;}}\n  return{ok:true,credit_card:credit.enabled,rwcc_points:rwcc.enabled,genting_points:genting.enabled,\n   amounts:{credit_card:credit,rwcc_points:rwcc,genting_points:genting},gratuity:grat,cabinType:payCabinType};\n }\n var payCabinType=null;\n function findGratuity(o,depth){if(!o||typeof o!==\"object\"||depth>7)return null;\n  for(var k in o){var v=o[k];\n   if(/^(gratuity|service)[_-]?(charge|fee|amount)([_-]?(amount|total))?$/i.test(k)){\n    if(typeof v===\"number\"&&isFinite(v)&&v>0)return{amount:v,currency:o.currency||o.currency_code||null,field:k};\n    if(typeof v===\"string\"&&isFinite(parseFloat(v))&&parseFloat(v)>0)return{amount:parseFloat(v),currency:o.currency||o.currency_code||null,field:k};\n    if(v&&typeof v===\"object\"&&isFinite(parseFloat(v.amount))&&parseFloat(v.amount)>0)return{amount:parseFloat(v.amount),currency:v.currency||v.currency_code||o.currency||null,field:k};\n   }}\n  for(var k2 in o){var r=findGratuity(o[k2],depth+1);if(r)return r;}\n  return null;}\n var grat=null;\n var bookingId=null, cancelId=null;\n function pad(n){return (n<10?\"0\":\"\")+n;}\n function fmtNow(){return new Date().toISOString();}\n function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}\n async function run(){\n  if(!token)throw new Error(\"請先登入\");\n  setStep(\"讀取港口\");\n  var ports=null;\n  try{if(window.__sdPortsCache&&Date.now()-window.__sdPortsCache.at<600000)ports=window.__sdPortsCache.ports;}catch(e){}\n  if(!ports){ports=itemsOf(await req(\"GET\",\"/customers/list/port\"+qs({lang:\"hant\",page:1,limit:100})));\n   try{window.__sdPortsCache={at:Date.now(),ports:ports};}catch(e){}}\n  var groups=[[\"基隆\",\"Keelung\",\"KEL\"],[\"高雄\",\"Kaohsiung\",\"KHH\"],[\"新加坡\",\"Singapore\",\"SIN\",\"SGSIN\"],[\"巴生港\",\"Port Klang\",\"KUL\",\"MYKUL\"],[\"香港\",\"Hong Kong\",\"HKG\"]];\n  var want=[offer.port,offer.rawPort].filter(Boolean);\n  var pats=want.slice();\n  for(var g=0;g<groups.length;g++){var hit=false;\n   for(var w=0;w<want.length;w++)for(var a=0;a<groups[g].length;a++)\n    if(String(want[w]).toLowerCase().indexOf(groups[g][a].toLowerCase())!==-1||groups[g][a].toLowerCase().indexOf(String(want[w]).toLowerCase())!==-1)hit=true;\n   if(hit)pats=pats.concat(groups[g]);}\n  var port=null;\n  for(var i=0;i<ports.length&&!port;i++){var hay=JSON.stringify(ports[i]).toLowerCase();\n   for(var j=0;j<pats.length;j++)if(pats[j]&&hay.indexOf(String(pats[j]).toLowerCase())!==-1){port=ports[i];break;}}\n  if(!port)throw new Error(\"找不到港口（\"+want.join(\"/\")+\"）\");\n  setStep(\"讀取房間\");\n  var portIds=[port.id,port.port_id,port.code,port.port_code].filter(function(x){return x!==undefined&&x!==null&&x!==\"\";});\n  var itinNames=[offer.itinerary,null];\n  var page=null,items=[],allotTries=0;\n  for(var pi=0;pi<portIds.length&&!items.length&&allotTries<4;pi++)\n   for(var ii=0;ii<itinNames.length&&!items.length;ii++)\n    for(var li=0;li<2&&!items.length&&allotTries<4;li++){allotTries++;\n     try{var pg=await req(\"GET\",\"/customers/cabin-allotment\"+qs({itinerary_name:itinNames[ii],departure_date:offer.departureDate,departure_port:portIds[pi],pax:1,lang:li?\"en\":\"hant\",page:1,limit:100}));\n      var its=itemsOf(pg); if(its.length){page=pg;items=its;}}catch(e){if(e&&(e.status===429||e.status===401))throw e;}}\n  if(!items.length)throw new Error(\"查不到可訂房間（\"+want.join(\"/\")+\" \"+offer.departureDate+\"）\");\n  sources.push(page);items.forEach(function(it){sources.push(it);});\n  var item=items[0];\n  for(var c=0;c<items.length;c++){var nm=JSON.stringify(items[c]);if(nm.indexOf(\"候補\")===-1&&nm.indexOf(\"Standby\")===-1){item=items[c];break;}}\n  payCabinType=item.traditional_chinese_name||item.cabin_name||item.name||item.english_name||null;\n  var recordTime=fmtNow();\n  setStep(\"建立草稿\");\n  var draft=await req(\"POST\",\"/customers/v2/booking/draft\",{\n   cabin_allotment_id:item.id,customer_pax:1,record_updated_time:recordTime,\n   forex_conversion_item_id:deepVal(page,\"forex_conversion_item_id\",0),\n   gratuity_charge_id:item.gratuity_charge_id||deepVal(item,\"gratuity_charge_id\",0),\n   non_member_surcharge_id:deepVal(page,\"non_member_surcharge_id\",0),\n   itinerary_id:deepVal(page,\"itinerary_id\",0)});\n  sources.push(draft);\n  grat=findGratuity(draft,0)||grat;\n  bookingId=deepVal(draft,\"booking_id\",0);\n  if(!bookingId)throw new Error(\"草稿建立失敗\");\n  cancelId=bookingId;\n  var mode=findMode(draft,0);\n  // 官方流程：輪詢 check-status 取得正式 id，再 GET /booking/{id} 讀 info\n  setStep(\"等草稿確認\");\n  var infoId=null;\n  for(var k=0;k<12&&!infoId;k++){checkDeadline();\n   try{var st=await req(\"GET\",\"/booking/check-status/\"+bookingId);\n    var sd=(st&&st.data)||st||{}; infoId=sd.id||null;}catch(e){if(e&&(e.status===429||e.status===401))throw e;}\n   if(!infoId)await sleep(800);}\n  var info=null;\n  if(infoId){cancelId=infoId;\n   setStep(\"讀取付款方式\");\n   try{var det=await req(\"GET\",\"/booking/\"+infoId);info=(det&&det.data)||det;sources.push(det);mode=findMode(det,0)||mode;grat=findGratuity(det,0)||grat;}catch(e){}}\n  if(mode)return payResult(mode);\n  if(!infoId)throw new Error(\"草稿確認逾時\");\n  // 草稿無付款方式才送佔位乘客（官方格式）\n  setStep(\"填乘客資料\");\n  var prof=window.__sdProfileCache||null; if(!prof){try{prof=await req(\"GET\",\"/auth/customer/report\");window.__sdProfileCache=prof;}catch(e){}}\n  var pd=(prof&&prof.data)||prof||{};\n  var full=String(pd.name||\"TEST TEST\").replace(/\\[[^\\]]+\\]/,\"\").trim();\n  var parts=full.split(/\\s+/);\n  var dob=String(pd.date_of_birth||\"1990-01-01\").slice(0,10);\n  var gender=(String(pd.gender||\"M\").toUpperCase()===\"F\")?\"female\":\"male\";\n  var resp;\n  try{resp=await req(\"POST\",\"/customers/v2/booking\",{\n   id:infoId,\n   main_passenger:{id:pd.id,first_name:parts[0]||\"TEST\",last_name:parts.slice(1).join(\" \")||\"TEST\",chinese_name:\"\",\n    date_of_birth:dob,gender:gender,nationality:\"SG\",\n    passport_number:\"E1234567A\",passport_issuance_date:\"2024-01-01\",passport_expiry_date:\"2034-01-01\",\n    email:\"test@example.com\",phone_number:\"886912345678\",phone_country_code:\"TW\"},\n   emergency_contact:{given_name:\"TEST\",surname:\"TEST\",relationship_type:\"FRIEND\",\n    phone_number:\"886912345678\",phone_country_code:\"TW\",phone_country_code_number:\"886\",email:\"test@example.com\"},\n   passenger_list:[],\n   cabin_allotment_id:(info&&info.cabin_allotment_id)||item.id,\n   customer_pax:(info&&info.customer_pax)||1,\n   recordUpdatedTime:recordTime,\n   non_member_surcharge_id:deepVal(page,\"non_member_surcharge_id\",0)});}\n  catch(e){throw new Error(\"乘客資料被擋（\"+curStep+\"）：\"+e.message);}\n  sources.push(resp);\n  mode=findMode(resp,0);grat=findGratuity(resp,0)||grat;\n  if(!mode){setStep(\"讀取付款方式\");\n   try{var d2=await req(\"GET\",\"/customers/booking/\"+infoId+\"?transaction_type=Original\");sources.push(d2);mode=findMode(d2,0);grat=findGratuity(d2,0)||grat;}catch(e){}\n   if(!mode)try{var d3=await req(\"GET\",\"/booking/\"+infoId);sources.push(d3);mode=findMode(d3,0);grat=findGratuity(d3,0)||grat;}catch(e){}}\n  if(!mode)throw new Error(\"讀不到付款方式（\"+curStep+\"）\");\n  return payResult(mode);\n }\n run().then(function(r){if(window.__sdPayGen===myGen)window.__sdPayResult=JSON.stringify(r);})\n .catch(function(e){if(window.__sdPayGen===myGen)window.__sdPayResult=JSON.stringify({ok:false,error:String(e&&e.message||e)+\"（步驟：\"+curStep+\"）\"});})\n .then(function(){if(cancelId)return req(\"POST\",\"/customers/booking/cancel/\"+cancelId,undefined,false,true).catch(function(){});});\n return JSON.stringify({ok:true,started:true});\n})()\n",PASSJS="\n(function () {\n  var sd = window.__sd;\n  function pageLines() {\n    return sd.text().split(/\\n+/).map(function (x) { return sd.norm(x); }).filter(function (x) { return x; });\n  }\n  var STOP = /^(Payment Summary|Booking Summary|Cabin|Itinerary|Total|Amount|Port Charges|Gratuity|Service Charge|Check-?in|Boarding|Departure|Return|Status|Booking Number|付款|付款摘要|訂房摘要|房型|行程|總計|金額|港務費|服務費|登船|出發|返回|狀態|訂房編號|訂單編號)/i;\n  function cleanName(s) {\n    var n = sd.norm(String(s || \"\").replace(/^\\d+\\s*[.、)]\\s*/, \"\").replace(/^[-•·]\\s*/, \"\"));\n    if (n.length < 2 || n.length > 60) return null;\n    if (/[$€£¥]|\\d{4}[-/]\\d{1,2}|\\d{1,2}:\\d{2}/.test(n)) return null;\n    if (STOP.test(n)) return null;\n    if (/^(Passengers?|乘客|旅客|Name|姓名)[:：]?$/i.test(n)) return null;\n    if (!/[A-Za-z\\u4e00-\\u9fff]/.test(n)) return null;\n    if (/^[A-Z0-9]{8,10}$/.test(n) && /[0-9]/.test(n)) return null;\n    return n;\n  }\n  function collectAfter(lines, startIdx) {\n    var numbered = [], plain = [];\n    for (var i = startIdx + 1; i < Math.min(lines.length, startIdx + 14); i++) {\n      var line = lines[i];\n      if (STOP.test(line)) break;\n      if (/^(Passengers?|乘客|旅客)/i.test(line)) break;\n      var m = line.match(/^\\d+\\s*[.、)]\\s*(.+)$/);\n      if (m) {\n        var nn = cleanName(m[1]);\n        if (nn) numbered.push(nn);\n        continue;\n      }\n      if (numbered.length) break;\n      var pn = cleanName(line);\n      if (pn) plain.push(pn);\n      if (plain.length >= 8) break;\n    }\n    return numbered.length ? numbered : plain;\n  }\n  function parsePassengers() {\n    var lines = pageLines();\n    var i, line;\n    // 1) Booking Summary 的 Passengers 欄位（編號清單）\n    for (i = 0; i < lines.length; i++) {\n      line = lines[i];\n      if (/^(Passengers?|乘客名單|乘客|旅客)[:：]?$/i.test(line)) {\n        var got = collectAfter(lines, i);\n        if (got.length) return got;\n      }\n      var inline = line.match(/^(?:Passengers?|乘客|旅客)[:：]\\s*(.+)$/i);\n      if (inline) {\n        var parts = inline[1].split(/\\s{2,}|\\s*[,、;；]\\s*/);\n        var names = [];\n        parts.forEach(function (p) { var c = cleanName(p); if (c) names.push(c); });\n        if (names.length) return names;\n        var got2 = collectAfter(lines, i);\n        if (got2.length) return got2;\n      }\n    }\n    // 2) Payment Summary 的 Passenger(s) 欄位\n    for (i = 0; i < lines.length; i++) {\n      if (/^Passenger\\(s\\)[:：]?$/i.test(lines[i])) {\n        var got3 = collectAfter(lines, i);\n        if (got3.length) return got3;\n      }\n    }\n    return [];\n  }\n  function tapEl(el) {\n    if (!el) return false;\n    try { el.scrollIntoView({ block: \"center\" }); } catch (e) {}\n    var types = [\"mousedown\", \"mouseup\", \"click\"];\n    for (var i = 0; i < types.length; i++) {\n      el.dispatchEvent(new MouseEvent(types[i], { bubbles: true, cancelable: true, view: window }));\n    }\n    return true;\n  }\n  function clickBooking(code) {\n    var all = document.querySelectorAll(\"a,button,[role=button],li,tr,div,span,td\");\n    var best = null, bestLen = Infinity;\n    for (var i = 0; i < all.length; i++) {\n      var el = all[i];\n      var t = sd.norm(el.innerText || \"\");\n      if (t.indexOf(code) === -1) continue;\n      if (t.length < bestLen) { best = el; bestLen = t.length; }\n    }\n    if (!best) return false;\n    // 先找同一張訂單卡片裡的「查看詳情 / View details」按鈕\n    var node = best;\n    for (var up = 0; up < 7 && node; up++) {\n      var btns = node.querySelectorAll ? node.querySelectorAll(\"a,button,[role=button]\") : [];\n      for (var b = 0; b < btns.length; b++) {\n        var bt = sd.norm(btns[b].innerText || \"\");\n        if (/^(查看詳情|詳情|查看|View details|Details|View)$/i.test(bt)) return tapEl(btns[b]);\n      }\n      node = node.parentElement;\n    }\n    // 沒有詳情按鈕就點訂單本身（往上找可點的祖先）\n    node = best;\n    for (var up2 = 0; up2 < 5 && node; up2++) {\n      if (node.tagName === \"A\" || node.tagName === \"BUTTON\" || node.getAttribute(\"role\") === \"button\") {\n        return tapEl(node);\n      }\n      node = node.parentElement;\n    }\n    return tapEl(best);\n  }\n  window.__sdPassParse = function () { return JSON.stringify(parsePassengers()); };\n  window.__sdPassClick = function (code) { return clickBooking(String(code || \"\")); };\n  return JSON.stringify({ ok: true });\n})();\n",HOMEJS="\n(function () {\n  window.__sdHomeResult = null;\n  window.__sdHomeProgress = \"讀取官網港口…\";\n  var API = \"https://backend-prd.b2m.stardreamcruises.com\";\n  function cookie(n){var a=document.cookie.split(\";\");for(var i=0;i<a.length;i++){var p=a[i].trim();if(p.indexOf(n+\"=\")===0)return decodeURIComponent(p.slice(n.length+1));}return null;}\n  function setCookie(n,v){document.cookie=n+\"=\"+encodeURIComponent(v)+\"; domain=.stardreamcruises.com; path=/\";}\n  var token = cookie(\"SDC-WEB-TOKEN\");\n  function tz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||\"Asia/Taipei\";}catch(e){return \"Asia/Taipei\";}}\n  function fetchT(url,opts,ms){\n    // 每個請求都要有逾時，官網沒回應時不要無限卡住\n    opts=opts||{};\n    if(typeof AbortController!==\"undefined\"){\n      var ctl=new AbortController();opts.signal=ctl.signal;\n      var timer=setTimeout(function(){try{ctl.abort();}catch(e){}},ms);\n      return fetch(url,opts).then(function(r){clearTimeout(timer);return r;},function(e){clearTimeout(timer);throw new Error(\"timeout\");});\n    }\n    return Promise.race([fetch(url,opts),new Promise(function(_,rej){setTimeout(function(){rej(new Error(\"timeout\"));},ms);})]);\n  }\n  function refresh(){var rt=cookie(\"SDC-WEB-REFRESH-TOKEN\");if(!rt)return Promise.resolve(false);\n    return fetchT(API+\"/auth/customer/refresh\",{headers:{Authorization:\"Bearer \"+rt,timezone:tz()}},10000).then(function(r){return r.json();}).then(function(j){var d=(j&&j.data)||j||{};if(d.accessToken){token=d.accessToken;setCookie(\"SDC-WEB-TOKEN\",d.accessToken);if(d.refreshToken)setCookie(\"SDC-WEB-REFRESH-TOKEN\",d.refreshToken);return true;}return false;}).catch(function(){return false;});}\n  function qs(p){var out=[];for(var k in p){if(p[k]===undefined||p[k]===null||p[k]===\"\")continue;out.push(encodeURIComponent(k)+\"=\"+encodeURIComponent(p[k]));}return out.length?\"?\"+out.join(\"&\"):\"\";}\n  function req(path,params,retried){\n    var h={Accept:\"application/json\",\"Accept-Language\":\"zh-TW\",timezone:tz()};\n    if(token)h.Authorization=\"Bearer \"+token;\n    return fetchT(API+path+qs(params),{headers:h},window.__sdHomeReqMs||12000).then(function(r){\n      return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}\n        if(r.status===401&&!retried)return refresh().then(function(ok){if(ok)return req(path,params,true);throw new Error(\"not_logged_in\");});\n        if(!r.ok)throw new Error(path+\" HTTP \"+r.status);\n        return j;});});}\n  function itemsOf(j){if(!j)return[];if(Array.isArray(j))return j;if(Array.isArray(j.items))return j.items;if(Array.isArray(j.results))return j.results;var d=j.data;if(Array.isArray(d))return d;if(d&&Array.isArray(d.items))return d.items;if(d&&Array.isArray(d.results))return d.results;if(d&&Array.isArray(d.data))return d.data;return[];}\n  function metaOf(j){if(!j)return{};if(j.meta)return j.meta;if(j.data&&j.data.meta)return j.data.meta;return{};}\n  function fetchAll(path,params){\n    var all=[];\n    function sig(items){return items.map(function(it){return (it&&typeof it===\"object\")?String(it.id!==undefined?it.id:JSON.stringify(it).slice(0,80)):String(it);}).join(\",\");}\n    function next(page,prev){\n      var p={};for(var k in params)p[k]=params[k];p.page=page;p.limit=100;\n      return req(path,p).then(function(j){\n        var items=itemsOf(j),s=sig(items);\n        if(!items.length||s===prev)return all;\n        all=all.concat(items);\n        var meta=metaOf(j),total=parseInt(meta.totalPages||meta.total_pages||0,10)||0;\n        if(page>=20)return all;\n        if(total&&page>=total)return all;\n        if(!total&&items.length<10)return all;\n        return next(page+1,s);});}\n    return next(1,null);}\n  function strFields(o){var out=[];if(!o||typeof o!==\"object\")return out;for(var k in o){var v=o[k];if(typeof v===\"string\"||typeof v===\"number\")out.push(String(v));}return out;}\n  function pickName(o,keys){for(var i=0;i<keys.length;i++){var v=o&&o[keys[i]];if(typeof v===\"string\"&&v.trim())return v.trim();}return null;}\n  var ZH=[\"traditional_chinese_name\",\"hant_name\",\"tc_name\",\"name_zh_tw\",\"zh_tw_name\",\"traditional_chinese_port_name\"];\n  var EN=[\"english_name\",\"en_name\",\"name\",\"port_name\"];\n  function normDate(s){var m=String(s).match(/(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);if(!m)return null;function pad(n){return (n.length<2?\"0\":\"\")+n;}return m[1]+\"-\"+pad(m[2])+\"-\"+pad(m[3]);}\n  function datesOf(items){var out=[];items.forEach(function(it){\n    if(typeof it===\"string\"){var d=normDate(it);if(d)out.push(d);return;}\n    if(it&&typeof it===\"object\"){var v=it.departure_date||it.date||it.departureDate||it.value||it.name;var d2=v&&normDate(v);if(d2)out.push(d2);}});return out;}\n  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}\n  function todayStr(){var n=new Date();function pad(x){return (x<10?\"0\":\"\")+x;}return n.getFullYear()+\"-\"+pad(n.getMonth()+1)+\"-\"+pad(n.getDate());}\n  async function run(){\n    var ports=await fetchAll(\"/customers/list/port\",{lang:\"hant\"});\n    var port=null;\n    for(var i=0;i<ports.length&&!port;i++){\n      var vals=strFields(ports[i]);\n      for(var v=0;v<vals.length;v++){\n        var s=vals[v].trim();\n        if(s===\"基隆\"||/^keelung$/i.test(s)||/^KEL$/i.test(s)||s.indexOf(\"基隆\")!==-1||/keelung/i.test(s)){port=ports[i];break;}\n      }\n    }\n    if(!port)throw new Error(\"official_no_keelung_port\");\n    window.__sdHomeProgress=\"讀取官網基隆航程…\";\n    var zhItems=await fetchAll(\"/customers/list/itinerary\",{lang:\"hant\",port_id:port.id});\n    var enItems=[];\n    try{enItems=await fetchAll(\"/customers/list/itinerary\",{lang:\"en\",port_id:port.id});}catch(e){}\n    var enById={};\n    enItems.forEach(function(it){if(it.id!==undefined)enById[it.id]=pickName(it,EN);});\n    var itineraries=[],seenItin={};\n    zhItems.forEach(function(it,idx){\n      var zh=pickName(it,ZH)||pickName(it,EN);\n      var en=(it.id!==undefined&&enById[it.id])||(enItems[idx]&&pickName(enItems[idx],EN))||null;\n      var key=zh||en;\n      if(key&&!seenItin[key]){seenItin[key]=1;itineraries.push({zh:zh,en:en});}\n    });\n    if(!itineraries.length)throw new Error(\"official_no_itinerary\");\n    var today=todayStr(),sailings=[],seen={},errors=0,partial=false;\n    var deadline=Date.now()+(window.__sdHomeDeadlineMs||50000);\n    for(var n=0;n<itineraries.length;n++){\n      var itin=itineraries[n];\n      if(Date.now()>deadline){partial=true;break;}\n      window.__sdHomeProgress=\"讀取官網出發日期（\"+(n+1)+\"/\"+itineraries.length+\"）\"+(itin.zh||itin.en||\"\")+\"…\";\n      var names=[];\n      if(itin.zh)names.push(itin.zh);\n      if(itin.en&&names.indexOf(itin.en)===-1)names.push(itin.en);\n      var dates=[];\n      for(var q=0;q<names.length;q++){\n        try{\n          var items=await fetchAll(\"/customers/list/departure-date\",{departure_port:port.id,itinerary_name:names[q],lang:\"hant\"});\n          datesOf(items).forEach(function(d){if(dates.indexOf(d)===-1)dates.push(d);});\n        }catch(e){errors++;if(/not_logged_in/.test(e.message||\"\"))throw e;}\n        if(dates.length)break; // 中文名已抓到日期就不用再用英文名重查，少一半請求\n        if(q+1<names.length)await sleep(120);\n      }\n      dates.filter(function(d){return d>=today;}).sort().forEach(function(d){\n        var key=d+\"|\"+(itin.zh||itin.en);\n        if(!seen[key]){seen[key]=1;sailings.push({date:d,itinerary:itin.zh||itin.en,port:\"基隆\"});}\n      });\n      if(n+1<itineraries.length)await sleep(150);\n    }\n    sailings.sort(function(a,b){return a.date===b.date?String(a.itinerary).localeCompare(String(b.itinerary)):a.date<b.date?-1:1;});\n    if(!sailings.length)throw new Error(\"official_no_sailings\");\n    return {ok:true,source:\"official\",port:\"基隆\",itineraryCount:itineraries.length,sailings:sailings,errors:errors,partial:partial,loggedIn:!!token};\n  }\n  run().then(function(r){window.__sdHomeResult=JSON.stringify(r);})\n    .catch(function(e){window.__sdHomeResult=JSON.stringify({ok:false,error:String(e&&e.message||e)});});\n  return JSON.stringify({ok:true,started:true});\n})()\n"
-const web=document.getElementById('web');
-const tabs=[['home','首頁'],['scan','查房間'],['guide','攻略'],['chat','聊天室'],['bookings','訂房'],['login','登入'],['settings','設定']];
-let portNames=[],lastOffers=[],lastGroups=[],scanCancelled=false,bookedDates=new Set(),payChecked={},selectedDates=null,lastAccount=null;
-const nav=document.getElementById('tabs');
-tabs.forEach(([id,name])=>{const b=document.createElement('button');b.textContent=name;b.id='nav-'+id;b.onclick=()=>show(id);nav.appendChild(b);});
-function show(id){tabs.forEach(([t])=>{document.getElementById('tab-'+t).classList.toggle('on',t===id);document.getElementById('nav-'+t).classList.toggle('on',t===id);});
- if(id==='home'){refreshAccount(); if(homeCache)renderOfficialSailings(homeCache); else setTimeout(function(){loadHomeSailings(false);},3500);} if(id==='bookings')refreshBookings(); renderAccounts();}
-function status(s){document.getElementById('status').textContent=s;}
-function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
-async function exec(js){return web.executeJavaScript(js);}
-async function loadWait(url){await web.loadURL(url).catch(()=>{});await sleep(2000);}
-function portDisplay(raw){if(!raw)return'';const r=String(raw);
- if(/Keelung|KEL|基隆/i.test(r))return'基隆'; if(/Kaohsiung|KHH|高雄/i.test(r))return'高雄';
- if(/Singapore|SGSIN|新加坡/i.test(r))return'新加坡'; if(/Port Klang|MYKUL|巴生/i.test(r))return'巴生港';
- if(/Hong Kong|HKG|香港/i.test(r))return'香港';
- return zhText(r);}
-let acctRefreshing=false;
-async function refreshAccount(){if(acctRefreshing)return;acctRefreshing=true;
- try{await refreshAccountInner();}finally{acctRefreshing=false;}}
-async function refreshAccountInner(){status('正在讀取帳戶資料…');await loadWait('https://sdr.stardreamcruises.com/my-account');
- let acctOk=false;
- for(let i=0;i<14;i++){try{const o=JSON.parse(await exec(LIB+ACCT));
-  if(o.tier||o.cabinCredits>0){lastAccount=o;acctOk=true;document.getElementById('account').innerHTML=
-   '會員：'+(o.memberName||'')+'<br>等級：'+(o.tier||'')+'<br><span class="credits">客房積分：'+(o.cabinCredits??'')+' 分</span><br>獎賞積分：'+(o.rewardsPoints??'')+' HKD<br>等級積分：'+(o.tierPoints??'')+' HKD';
-   status('帳戶資料已更新');return;}}catch(e){}
-  await sleep(1500);}
- if(acctOk){status('帳戶資料已更新');return;}
- status('帳戶資料讀取不到，請先登入再重新整理');}
-async function refreshPorts(){status('掃描港口中…');await loadWait('https://sdr.stardreamcruises.com/');
- await exec(PORTSJS);
- for(let i=0;i<20;i++){await sleep(500);try{const o=JSON.parse(await exec("JSON.stringify({done:window.__sdPortsResult!=null,result:window.__sdPortsResult||null})"));
-  if(o.done){portNames=JSON.parse(o.result).map(portDisplay);
-   document.getElementById('ports').innerHTML=portNames.map((p,i)=>'<label><input type="checkbox" class="portBox" value="'+p+'"'+''+'>'+p+'</label> ').join('');
-   status('已掃描到 '+portNames.length+' 個港口');return;}}catch(e){}}
- status('港口掃描不到，請先登入再試');}
-function patterns(pn){let p=[pn];
- if(pn==='基隆')p.push('Keelung','KEL'); if(pn==='高雄')p.push('Kaohsiung','KHH');
- if(pn==='新加坡')p.push('Singapore','SIN','SGSIN'); if(pn==='巴生港')p.push('Port Klang','巴生','KUL','MYKUL');
- if(pn==='香港')p.push('Hong Kong','HKG'); return p;}
+<div class="card" style="margin-top:16px"><b>📱 安卓版安裝步驟</b><ol>
+<li>如果你是在 LINE 裡面看到這個頁面，先按右上角的「⋯」，選「用瀏覽器開啟」，改用 Chrome 開這個下載頁。在 LINE 裡面直接下載會失敗。</li>
+<li>按上方「安卓版下載 v3.41」，等下載完成。</li>
+<li>下載好後，點畫面上方的下載通知，或到手機的「下載」資料夾，點剛下載的檔案。</li>
+<li>如果跳出「基於安全考量，手機不允許安裝這個來源的應用程式」，按「設定」，把「允許來自這個來源的應用程式」打開，再回上一頁按「安裝」。</li>
+<li>如果跳出 Play 安全防護警告，按「仍要安裝」。</li>
+<li>安裝完成後打開「小新郵輪助手」，付費 NT$100，付款完成自動解鎖全功能，綁定這台手機，之後開程式直接用，不用再付。</li>
+<li>解鎖後到登入頁，輸入自己的星夢會員編號和 PIN，完成「我不是機器人」驗證，就能查房間、扣分和付款方式。</li></ol>
+<p><b>更新新版：</b>有新版時回這個網站下載新版檔案，直接安裝覆蓋舊版就好，帳號和設定都還在，不用再付費，不要先解除安裝。</p>
+<p><b>注意：</b>付費綁定這台手機，換手機要重新付費。電腦版和安卓版是分開的，各付各的 NT$100。</p></div>
+<p class="note">目前版本 v1.8.25｜有新版會提示更新，不強制</p>
+</header><section><h2>🎬 使用展示影片</h2><video controls preload="metadata" playsinline style="width:100%;border-radius:20px;background:#000" src="小新郵輪助手-使用展示-已遮會員編號姓名.mp4"></video><p class="note">點播放即可觀看實際操作展示（會員編號與姓名已遮蔽）。</p></section> 
 
-function occupancy(name){const n=String(name||'');
- if(/皇宮|套房/.test(n))return'1-4人';
- if(/家庭|四人|4人/.test(n))return'1-4人';
- if(/三人|3人/.test(n))return'1-3人';
- if(/單人|1人/.test(n))return'1人';
- return'1-4人';}
-function saveHistory(cfg,count){try{let h=JSON.parse(localStorage.getItem('scanHistory')||'[]');
- h.unshift({time:new Date().toLocaleString('zh-TW'),ports:cfg.ports.map(x=>x.raw).join('、'),pax:cfg.passengers,months:cfg.months,count});
- h=h.slice(0,5);localStorage.setItem('scanHistory',JSON.stringify(h));renderHistory();}catch(e){}}
-function renderHistory(){const box=document.getElementById('historyBox');if(!box)return;
- let h=[];try{h=JSON.parse(localStorage.getItem('scanHistory')||'[]');}catch(e){}
- box.innerHTML=h.length?'<h3>🕘 最近搜尋紀錄</h3>'+h.map(x=>'<div>・'+x.time+'｜'+x.ports+'｜'+x.pax+'人｜未來'+x.months+'個月｜查到 '+x.count+' 個航次</div>').join(''):'';}
-function renderDateFilter(){const box=document.getElementById('dateFilter');if(!box)return;
- const dates=[...new Set(lastOffers.map(o=>o.departureDate))].sort();
- if(!dates.length){box.innerHTML='';return;}
- const months=[...new Set(dates.map(d=>d.slice(0,7)))];
- box.innerHTML='<h3>📅 只看這些出發日期（不勾＝全部）</h3>'+
-  months.map(m=>'<button class="btn2" onclick="selectMonth(\''+m+'\')">'+m+' 整月全選</button>').join('')+
-  '<button class="btn2" onclick="clearDates()">清除日期篩選</button><br>'+
-  dates.map(d=>'<label><input type="checkbox" class="dateBox" value="'+d+'" onchange="applyDates()">'+d+'</label>').join('');
-}
-function applyDates(){const sel=[...document.querySelectorAll('.dateBox:checked')].map(b=>b.value);
- selectedDates=sel.length?new Set(sel):null;renderCards();}
-function selectMonth(m){document.querySelectorAll('.dateBox').forEach(b=>{b.checked=b.value.startsWith(m);});applyDates();}
-function clearDates(){document.querySelectorAll('.dateBox').forEach(b=>b.checked=false);applyDates();}
-function stopScan(){scanCancelled=true;exec("window.__sdFastCancel=true;true").catch(()=>{});
- status('正在停止…已查到的結果會保留');}
-let lastProgressPct=0;
-function setProgress(pct,text,reset){const w=document.getElementById('progressWrap');w.style.display='block';
- pct=Math.min(100,Math.max(0,pct));
- // 進度只能往前不能倒退，避免進度條一下短一下長跳來跳去
- if(reset)lastProgressPct=0;
- pct=Math.max(lastProgressPct,pct);lastProgressPct=pct;
- document.getElementById('progressFill').style.width=pct+'%';
- document.getElementById('progressText').textContent=text+'（'+Math.round(pct)+'%）';}
-// ===== 中文對照、航程表、碼頭資訊 =====
-function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-const ZH_MAP=[
- ['Star Navigator','探索星號'],['Genting Dream','雲頂夢號'],
- ['Port Klang','巴生港'],['Hong Kong','香港'],['Keelung','基隆'],['Kaohsiung','高雄'],
- ['Singapore','新加坡'],['Naha','那霸'],['Miyakojima','宮古島'],['Ishigaki','石垣島'],
- ['Motobu','本部町'],['Sasebo','佐世保'],['Kagoshima','鹿兒島'],['Kumamoto','熊本'],
- ['Nagasaki','長崎'],['Fukuoka','福岡'],['Kochi','高知'],['Wakayama','和歌山'],
- ['Osaka','大阪'],['Kobe','神戶'],['Tokyo','東京'],['Yokohama','橫濱'],['Shimizu','清水'],
- ['Busan','釜山'],['Seogwipo','西歸浦'],['Jeju','濟州'],
- ['Palace Suite','皇宮套房'],['Palace Deluxe','皇宮豪華'],['Executive Suite','行政套房'],
- ['Deluxe Balcony','豪華露台'],['Balcony Stateroom','露台客房'],['Ocean View Stateroom','海景客房'],
- ['Oceanview Stateroom','海景客房'],['Interior Stateroom','內側客房'],['Inside Stateroom','內側客房'],
- ['Family Stateroom','家庭客房'],['Connecting Stateroom','連通客房'],
- ['Stateroom','客房'],['Cabin','客房'],['Suite','套房'],['Balcony','露台'],
- ['Ocean View','海景'],['Oceanview','海景'],['Interior','內側'],['Inside','內側'],
- ['Deluxe','豪華'],['Executive','行政'],['Palace','皇宮'],['Family','家庭'],
- ['Connecting','連通'],['Accessible','無障礙'],['Premium','尊貴'],['Standard','標準'],
- ['Completed','已完成'],['Upcoming','即將出發'],['Confirmed','已確認'],
- ['Cancelled','已取消'],['Canceled','已取消'],['Pending','待處理'],
- ['Standby','候補中'],['Waitlist','候補中'],['Waitlisted','候補中'],
- ['Classic','經典'],['Silver','銀卡'],['Gold','金卡'],['Platinum','白金卡'],
- ['Cruise','海上遊'],['Departure','出發'],['Return','返回'],['At Sea','海上巡遊'],
- ['Sea Day','海上巡遊'],['Passengers','乘客'],['Passenger','乘客']
-];
-function zhText(s){
- if(s==null)return '';
- let r=String(s);
- if(!/[A-Za-z]/.test(r))return r;
- r=r.replace(/\b(\d+)\s*Nights?\b/gi,'$1晚').replace(/\b(\d+)N\b/g,'$1晚');
- ZH_MAP.forEach(function(pair){
-  const re=new RegExp(pair[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
-  r=r.replace(re,pair[1]);
- });
- return r.replace(/\s{2,}/g,' ').replace(/\s*-\s*/g,' - ').trim();
-}
-// 碼頭資訊：來源 2026 年日本、韓國停泊碼頭圖（2026.01.05 第一版）。
-// 那霸、佐世保、釜山各有兩個可能碼頭，顯示時標示可能停靠，不假裝確定。
-const PIER_INFO={
- '那霸':[
-  {name:'若狹碼頭 NAHA CRUISE TERMINAL (NCT/TOMARI 8)',addr:'TOMARI WHARF NO. 8 /1-CHOME-28 WAKASA, NAHA, OKINAWA, JAPAN 900-0031'},
-  {name:'安謝新港 NAHA 2ND CRUISE BERTH (2CB)',addr:'4-CHOME-4 MINATOMACHI, NAHA, OKINAWA, JAPAN 900-0001'}],
- '宮古島':[{name:'平良港 HIRARA PORT INTERNATIONAL CRUISE TERMINAL',addr:'NISHINAKASONE-2-43, HIRARA, MIYAKOJIMA, OKINAWA, JAPAN 906-0006'}],
- '石垣島':[{name:'石垣新港 ISHIGAKI NEW CRUISES BERTH',addr:'PAINUHAMACHO, ISHIGAKI, OKINAWA, JAPAN 907-0015'}],
- '本部町':[{name:'本部港 PORT MOTOBU',addr:'5232 SAKIMOTOBU, MOTOBU, KUNIGAMI DISTRICT, OKINAWA, JAPAN 905-0225'}],
- '佐世保':[
-  {name:'佐世保國際郵輪碼頭 SASEBO PORT INTERNATIONAL TERMINAL (URAGASHIRA PIER)',addr:'1-42, HIZUKUSHIMACHI, SASEBO, NAGASAKI, 857-0852'},
-  {name:'浦頭國際碼頭 URAGASHIRA INTERNATIONAL TERMINAL (URAGASHIRA PIER)',addr:'342-2 HARIOKITAMACHI, SASEBO CITY, NAGASAKI 859-3454'}],
- '鹿兒島':[{name:'鹿兒島郵輪碼頭 MARINE PORT NO.1',addr:'1 CHUO-KO SHINMACHI, KAGOSHIMA-CITY, 890-0076'}],
- '熊本':[{name:'八代港 YATSUSHIRO CRUISE TERMINAL (YATSUSHIRO GAIKO WHARF NO.0)',addr:'1-25, SHINMINATOMACHI, YATSUSHIROSHI, KUMAMOTO, 866-0034'}],
- '長崎':[{name:'松枝碼頭 MATSUGAE PIER',addr:'7-16 MATSUGAEMACHI, NAGASAKI, 850-0921'}],
- '福岡':[{name:'福岡中央碼頭5號 CHUO WHARF NO.5',addr:'24 OKIHAMA-CHO, HAKATA-KU, FUKUOKA CITY, FUKUOKA, 812-0031'}],
- '高知':[{name:'高知港郵輪碼頭 KOCHI PORT CRUISE TERMINAL',addr:'4705, SHINKOU, NIIDA, KOCHI-CITY, KOCHI, 781-0112'}],
- '和歌山':[{name:'和歌山西濱碼頭5號&3號 NISHIHAMA WHARF NO. 5 & 3',addr:'1660-634, NISHIHAMA, WAKAYAMA CITY 641-0036'}],
- '大阪':[{name:'天保山郵輪碼頭 TEMPOZAN OSAKA CRUISE TERMINAL (WHARF NO.3)',addr:'11-8, CHIKKO 3-CHOME, MINATO-KU, OSAKA-SHI 552-0021'}],
- '神戶':[{name:'神戶港郵輪碼頭 KOBE PORT TERMINAL (SHINKO PIER NO.4Q1/2)',addr:'4-5, SHINKO-CHO, CHUO-KU, KOBE 650-0041 JAPAN'}],
- '東京(橫濱)':[{name:'新港碼頭 SHINKO PIER',addr:'2-14-1 SHINKO, NAKA-KU, YOKOHAMA CITY 231-0001'}],
- '清水':[{name:'清水港（日之出2號） SHIMIZU MARINE TERMINAL (HINODE WHARF NO.2 BERTH)',addr:'10-80, HINODE-CHO, SHIMIZU-WARD, SHIZUOKA-CITY 424-0922'}],
- '釜山':[
-  {name:'釜山港國際客運碼頭1號 BUSAN PORT INTERNATIONAL PASSENGER TERMINAL NO.1 (BPIT)',addr:'206, CHUNGJANG-DAERO, DONG-GU, BUSAN, KOREA 48751'},
-  {name:'釜山國際郵輪碼頭 BUSAN INTERNATIONAL CRUISE TERMINAL (BICT)',addr:'17 HAEYANG-RO 301BEON-GIL, YEONGDO-GU, BUSAN, KOREA 49134'}],
- '濟州':[{name:'濟州港國際客運碼頭 JEJU PORT INTERNATIONAL PASSENGER TERMINAL',addr:'191, IMHANG-RO, JEJU-SI, JEJU-DO'}],
- '西歸浦':[{name:'西歸浦江汀郵輪碼頭 SEOGWIPO-GANGJEONG CRUISE TERMINAL',addr:'261, MALJIL, ROSEOGWIPO-SI, JEJU'}]
-};
-// 航程表：探索星號基隆出發 2026/12/11–2027/9/3（V3，2026-11-04 版）。
-// days 每列 [目的地, 抵港, 離港]；時間格式 船上時間(當地時間)，括號內為當地時間。
-// ex 為 PDF 例外註腳：dep=啟航時間改為、ret=返港時間改為，並附註原文重點。
-const ITIN=[
- {t:'2晚那霸海上遊（週三）',dates:['2026-12-16','2027-01-06','2027-01-13','2027-01-20','2027-02-10','2027-02-17','2027-03-10','2027-03-31','2027-04-14','2027-04-21','2027-05-19','2027-06-02','2027-06-16','2027-06-23','2027-07-07','2027-07-14','2027-07-21','2027-08-11','2027-08-25','2027-09-01'],
-  days:[['基隆','-','1600'],['那霸','1100(1200)','2000(2100)'],['基隆','1500','-']],
-  ex:{'2027-04-14':{ret:'1700',note:'航程表註腳：船將於 4 月 16 日下午 5 點返回基隆。'}}},
- {t:'2晚那霸海上遊（週日）',dates:['2027-04-04'],
-  days:[['基隆','-','1300'],['那霸','0800(0900)','1700(1800)'],['基隆','1200','-']]},
- {t:'2晚海上遊（週五）',dates:['2026-12-18','2027-01-22','2027-02-12','2027-03-05','2027-03-12','2027-03-26','2027-04-23','2027-05-14','2027-06-04','2027-06-25','2027-07-16','2027-08-13','2027-08-27'],
-  days:[['基隆','-','2100'],['海上巡遊（與那國島）','0900(1000)','0930(1030)'],['基隆','1400','-']],
-  ex:{'2027-03-12':{ret:'1900',note:'航程表註腳：船將於 3 月 14 日晚上 7 點返回基隆。'}}},
- {t:'2晚石垣島海上遊（週五）',dates:['2026-12-11','2026-12-25','2027-01-08','2027-01-15','2027-02-05','2027-02-19','2027-03-19','2027-04-02','2027-04-09','2027-04-16','2027-04-30','2027-05-07','2027-05-21','2027-05-28','2027-06-11','2027-06-18','2027-07-02','2027-07-09','2027-07-23','2027-07-30','2027-08-20'],
-  days:[['基隆','-','2100'],['石垣島','0900(1000)','1800(1900)'],['基隆','1400','-']],
-  ex:{'2027-04-02':{ret:'0700',note:'航程表註腳：船將於 4 月 4 日早上 7 點返回基隆。'},
-      '2027-04-16':{dep:'2200',note:'航程表註腳：船將於 4 月 16 日晚上 10 點從基隆啟航。'},
-      '2027-07-30':{ret:'0900',note:'航程表註腳：船將於 8 月 1 日早上 9 點返回基隆。'}}},
- {t:'3晚那霸海上遊（週四）– 新年航程',dates:['2026-12-31'],
-  days:[['基隆','-','1500'],['海上巡遊','-','-'],['那霸','0800(0900)','1800(1900)'],['基隆','1400','-']]},
- {t:'3晚那霸海上遊（週五）',dates:['2027-02-26'],
-  days:[['基隆','-','2000'],['那霸','1400(1500)','2300(2359)'],['海上巡遊','-','-'],['基隆','1400','-']]},
- {t:'3晚那霸海上遊（週二）',dates:['2027-04-06'],
-  days:[['基隆','-','1800'],['那霸','1300(1400)','2300(2359)'],['海上巡遊','-','-'],['基隆','1400','-']]},
- {t:'3晚那霸 - 石垣島海上遊（週日）',dates:['2027-01-03'],
-  days:[['基隆','-','1900'],['那霸','1400(1500)','2300(2359)'],['石垣島','1300(1400)','2200(2300)'],['基隆','1000','-']]},
- {t:'3晚那霸 - 宮古島海上遊（週日）',dates:['2026-12-13','2027-05-30','2027-06-13','2027-07-11','2027-08-08','2027-08-22'],
-  days:[['基隆','-','1900'],['那霸','1400(1500)','2300(2359)'],['宮古島','1200(1300)','2100(2200)'],['基隆','1000','-']],
-  ex:{'2027-08-08':{dep:'2000',note:'航程表註腳：船將於 8 月 8 日晚上 8 點從基隆啟航。'}}},
- {t:'3晚宮古島 - 那霸海上遊（週日）',dates:['2027-01-10','2027-01-17','2027-02-07','2027-02-14','2027-03-07','2027-03-28','2027-05-16','2027-06-20','2027-07-04','2027-07-18','2027-08-29'],
-  days:[['基隆','-','2000'],['宮古島','0800(0900)','1700(1800)'],['那霸','0600(0700)','1500(1600)'],['基隆','1000','-']]},
- {t:'4晚宮古島 - 那霸 - 石垣島海上遊（週日/一）',dates:['2026-12-27','2027-03-01'],
-  days:[['基隆','-','2000'],['宮古島','0800(0900)','1700(1800)'],['那霸','0700(0800)','1900(2000)'],['石垣島','1300(1400)','2200(2300)'],['基隆','0900','-']],
-  ex:{'2027-03-01':{ret:'1500',note:'航程表註腳：船將於 3 月 5 日下午 3 時返回基隆。'}}},
- {t:'5晚釜山 - 佐世保 - 那霸海上遊（週日）',dates:['2026-12-20','2027-02-21','2027-03-21'],
-  days:[['基隆','-','1900'],['海上巡遊','-','-'],['釜山','0900(1000)','1900(2000)'],['佐世保','0600(0700)','1500(1600)'],['那霸','1400(1500)','2100(2200)'],['基隆','1500','-']],
-  ex:{'2026-12-20':{dep:'2000',note:'航程表註腳：船將於 12 月 20 日晚上 8 點從基隆啟航。'}}},
- {t:'5晚釜山 - 長崎 - 那霸海上遊（週日）',dates:['2027-05-23','2027-06-06'],
-  days:[['基隆','-','2000'],['海上巡遊','-','-'],['釜山','0900(1000)','1900(2000)'],['長崎','0600(0700)','1500(1600)'],['那霸','1300(1400)','2000(2100)'],['基隆','1500','-']]},
- {t:'5晚濟州 - 佐世保 - 那霸海上遊（週日）',dates:['2027-03-14'],
-  days:[['基隆','-','2359'],['海上巡遊','-','-'],['濟州','0900(1000)','1900(2000)'],['佐世保','0600(0700)','1500(1600)'],['那霸','1400(1500)','2100(2200)'],['基隆','1500','-']]},
- {t:'5晚濟州 - 鹿兒島 - 那霸海上遊（週日）',dates:['2027-04-25','2027-05-09','2027-07-25','2027-08-15'],
-  days:[['基隆','-','2000'],['海上巡遊','-','-'],['濟州','0600(0700)','1600(1700)'],['鹿兒島','0900(1000)','1800(1900)'],['那霸','1400(1500)','2100(2200)'],['基隆','1500','-']]},
- {t:'5晚福岡 - 長崎 - 那霸海上遊（週日）',dates:['2027-05-02','2027-06-27'],
-  days:[['基隆','-','2000'],['海上巡遊','-','-'],['福岡','0900(1000)','1900(2000)'],['長崎','0600(0700)','1500(1600)'],['那霸','1400(1500)','2100(2200)'],['基隆','1500','-']]},
- {t:'7晚高知 - 東京 - 清水 - 大阪海上遊（週日）',dates:['2027-08-01'],
-  days:[['基隆','-','1500'],['海上巡遊','-','-'],['高知','0800(0900)','1700(1800)'],['東京(橫濱)','1300(1400)','2300(2359)'],['清水','0700(0800)','1400(1500)'],['大阪','0700(0800)','1600(1700)'],['海上巡遊','-','-'],['基隆','1500','-']]}
-];
-function itinByDate(date){
- for(let i=0;i<ITIN.length;i++)if(ITIN[i].dates.indexOf(date)!==-1)return ITIN[i];
- return null;
-}
-function fmtHM(v){
- if(!v||v==='-')return null;
- const m=String(v).match(/^(\d{2})(\d{2})(?:\((\d{2})(\d{2})\))?$/);
- if(!m)return {ship:String(v),local:String(v)};
- const ship=m[1]+':'+m[2];
- return {ship:ship,local:m[3]?m[3]+':'+m[4]:ship};
-}
-function pierHtml(port){
- const list=PIER_INFO[port];
- if(!list)return '';
- const head=list.length>1
-  ?'<div class="pierHead">⚠️ 可能停靠碼頭（兩個都有可能，實際以船票／船上公告為準）：</div>'
-  :'<div class="pierHead">碼頭：</div>';
- return head+list.map(function(p){
-  return '<div class="pier">📍 '+escHtml(p.name)+'<br><span class="pierAddr">地址：'+escHtml(p.addr)+'</span></div>';
- }).join('');
-}
-function itineraryHtml(date){
- const it=itinByDate(date);
- if(!it)return '<div class="itinBox">這班查不到對應航程表資料（航程表只含基隆出發、2026/12/11–2027/9/3 的航程），不硬湊時間，請以官方公告為準。</div>';
- const ex=(it.ex&&it.ex[date])||null;
- const wk=['日','一','二','三','四','五','六'];
- let rows=it.days.map(function(d,i){
-  const dayDate=addDays(date,i);
-  const p=dayDate.split('-');
-  const wd=wk[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()];
-  let arr=d[1],dep=d[2];
-  if(ex&&i===0&&ex.dep)dep=ex.dep;
-  if(ex&&i===it.days.length-1&&ex.ret)arr=ex.ret;
-  const a=fmtHM(arr),b=fmtHM(dep);
-  const local=(a?a.local:'—')+' – '+(b?b.local:'—');
-  const ship=((a&&a.ship!==a.local)||(b&&b.ship!==b.local))
-    ?((a?a.ship:'—')+' – '+(b?b.ship:'—')):'—';
-  let pier='';
-  if(d[0]==='基隆'){
-   const tl=terminalLabelFor(date,it.days.length-1);
-   pier='<div class="pier">⚓ 基隆港'+(tl?'（'+escHtml(tl.replace('⚓ ',''))+'）':'（哪上哪下依港務船期表，尚未取得）')+'</div>';
-  }else pier=pierHtml(d[0]);
-  return '<tr><td>'+(+p[1])+'/'+(+p[2])+'（週'+wd+'）</td><td><b>'+escHtml(d[0])+'</b>'+pier+'</td>'
-   +'<td>'+local+'</td><td>'+ship+'</td></tr>';
- }).join('');
- return '<div class="itinBox"><div class="itinTitle">🗓️ '+escHtml(it.t)+'｜'+escHtml(date)+' 出發</div>'
-  +(ex?'<div class="itinNote">⚠️ '+escHtml(ex.note)+'（下表時間已照註腳調整）</div>':'')
-  +'<table class="itinTable"><tr><th>日期</th><th>目的地／碼頭</th><th>抵港 – 離港<br>（當地時間）</th><th>船上時間</th></tr>'
-  +rows+'</table>'
-  +'<div class="itinSrc">航程表來源：探索星號基隆出發航程表（2026/12/11–2027/9/3，V3 版）；括號內為當地時間。碼頭來源：2026 年日本、韓國停泊碼頭圖（2026.01.05 第一版）。行程如有更改，以官方公告為準。</div></div>';
-}
-function toggleItinEl(btn){
- const box=btn.nextElementSibling;
- if(!box)return;
- if(box.style.display!=='none'&&box.innerHTML){box.style.display='none';btn.textContent='🗓️ 查看航程表';return;}
- const date=btn.getAttribute('data-date')||'';
- const port=btn.getAttribute('data-port')||'';
- const itinName=btn.getAttribute('data-itin')||'';
- const it=itinByDate(date);
- let html;
- if(port&&portDisplay(port)!=='基隆'){
-  html='<div class="itinBox">這班不是基隆出發，內嵌航程表只含基隆出發航程，查不到對應資料，不硬湊時間，請以官方公告為準。</div>';
- }else if(it&&itinName){
-  const m=String(itinName).match(/(\d+)\s*(?:晚|Nights?|N\b)/i);
-  html=(m&&+m[1]!==it.days.length-1)
-   ?'<div class="itinBox">這班的晚數與航程表對不上，查不到對應航程表資料，不硬湊時間，請以官方公告為準。</div>'
-   :itineraryHtml(date);
- }else html=itineraryHtml(date);
- box.innerHTML=html;box.style.display='block';btn.textContent='🗓️ 收起航程表';
-}
-function terminalSide(term){
- const t=String(term||'');
- return /^[西東]/.test(t)?t[0]:'';
-}
-function terminalLabelFor(date,nights){
- if(!terminalsMap||!date)return '';
- const dep=terminalSide(terminalsMap[date]);
- if(!dep)return '';
- let ret='';
- if(nights!=null&&nights>0)ret=terminalSide(terminalsMap[addDays(date,nights)]);
- return ret?'⚓ '+dep+'上'+ret+'下':'⚓ '+dep+'上';
-}
-function fmtBookingDate(s){
- const str=String(s||'');
- let m=str.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
- if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
- m=str.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
- if(m)return m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0');
- const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
- m=str.match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);
- if(m&&months[m[2].slice(0,3).toLowerCase()])
-  return m[3]+'-'+String(months[m[2].slice(0,3).toLowerCase()]).padStart(2,'0')+'-'+m[1].padStart(2,'0');
- return str;
-}
-async function viewPassengers(code,btn,out){
- btn.disabled=true;out.style.display='block';out.textContent='讀取乘客中…（到官網訂單詳情讀取）';
- try{
-  await loadWait('https://sdr.stardreamcruises.com/my-account');
-  await exec(LIB+PASSJS);
-  await exec("(function(){var els=document.querySelectorAll('button,a,[role=tab],.ant-tabs-tab');for(var i=0;i<els.length;i++){var t=(els[i].innerText||'').trim();if(/已完成|Completed|全部|All/i.test(t)&&t.length<20)els[i].click();}})()");
-  await sleep(1000);
-  await exec(LIB+PASSJS);
-  let names=[];
-  for(let i=0;i<16&&!names.length;i++){
-   try{
-    if(i===0||i===6)await exec('window.__sdPassClick('+JSON.stringify(code)+')');
-    await sleep(900);
-    names=JSON.parse(await exec('window.__sdPassParse()'));
-   }catch(e){}
-  }
-  if(names.length){
-   out.innerHTML='<b>👥 乘客名單</b><br>'+names.map(function(n,i){
-    return (i===0?'主乘客：':'同行乘客：')+escHtml(n);
-   }).join('<br>')
-   +'<div style="color:#666;margin-top:4px">官網訂單詳情沒有獨立主訂者欄位，依名單順序第一位標主乘客、其餘同行。</div>';
-  }else{
-   out.textContent='讀不到乘客名單，請先確認已登入，再按一次「查看乘客」；也可以到官網「我的帳戶」訂單詳情看 Passengers 欄位。';
-  }
- }catch(e){
-  out.textContent='讀不到乘客名單，請先確認已登入，再按一次「查看乘客」。';
- }
- btn.disabled=false;
-}
-// ===== 中文對照、航程表、碼頭資訊結束 =====
-let homeCache=null,homeCacheAt=0,homeLoading=false,homeRetry=0,homeGen=0;
-const HOME_LIMIT_MS=40000;
-function homeFail(force,reason,gen){renderPdfSailings(reason);if(!force&&reason!=='not_logged_in'&&homeRetry<1){homeRetry++;setTimeout(function(){if(gen===homeGen&&!homeLoading)loadHomeSailings(false);},6000);}}
-function sailingRowHtml(date,title,port){
- const it=itinByDate(date);
- let nights=it?it.days.length-1:null;
- if(nights==null){const m=String(title||'').match(/(\d+)\s*(?:晚|Nights?)/i)||String(title||'').match(/(\d+)N\b/);if(m)nights=+m[1];}
- const tl=(portDisplay(port||'基隆')==='基隆')?terminalLabelFor(date,nights):'';
- return '<div class="sailingRow"><div>📅 '+escHtml(date)+'　🚢 '+escHtml(zhText(title))+'</div>'
-  +(tl?'<div class="terminal">'+escHtml(tl)+'</div>':'')
-  +'<button class="btn2" data-date="'+escHtml(date)+'" data-port="'+escHtml(port||'基隆')+'" data-itin="'+escHtml(title)+'" onclick="toggleItinEl(this)">🗓️ 查看航程表</button>'
-  +'<div style="display:none"></div></div>';
-}
-function renderOfficialSailings(data){
- const box=document.getElementById('keelungSailings');if(!box||!data||!data.sailings)return;
- box.innerHTML='<div class="homeCount">官網目前開放共 '+data.sailings.length+' 班（基隆出發）'+(data.partial?'（讀取較慢，先顯示已抓到的部分，按重新整理可補齊）':'')+'</div>'
-  +data.sailings.map(function(x){return sailingRowHtml(x.date,x.itinerary,x.port);}).join('')
-  +'<div class="homeSrc">航班來源：麗星夢郵輪官網目前顯示的航程與出發日期（登入後抓取，不是掃房結果）；哪上哪下依臺灣港務公司船期表（經快取，最多約6小時）推導，抓不到就不標，實際以船票通知為準。航程表時間為內嵌航程表資料。</div>';
-}
-function renderPdfSailings(reason){
- const box=document.getElementById('keelungSailings');if(!box)return;
- const now=new Date();
- const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
- const upcoming=[];
- ITIN.forEach(function(it){it.dates.forEach(function(d){if(d>=today)upcoming.push({date:d,it:it});});});
- upcoming.sort(function(a,b){return a.date<b.date?-1:1;});
- const list=upcoming.slice(0,14);
- const why=reason==='not_logged_in'?'尚未登入官網，抓不到官網目前開放航程。請先到「登入」登入，再按下方按鈕重新讀取航班。'
-  :'官網航程暫時抓不到（'+escHtml(reason||'未知原因')+'），請確認已登入後按下方按鈕重新讀取航班再試。';
- box.innerHTML='<div class="homeSrc">⚠️ '+why+'<br>下面先顯示內嵌航程表即將出發的 '+list.length+' 班（航程表資料，不是官網即時開放清單）：</div>'
-  +(list.length?list.map(function(x){return sailingRowHtml(x.date,x.it.t,'基隆');}).join(''):'<div>航程表裡目前沒有即將出發的基隆航班資料。</div>')
-  +'<div class="homeSrc">航程表來源：探索星號基隆出發航程表（2026/12/11–2027/9/3）；哪上哪下依臺灣港務公司船期表（經快取，最多約6小時）推導，抓不到就不標，實際以船票通知為準。</div>';
-}
-async function loadHomeSailings(force){
- const box=document.getElementById('keelungSailings');if(!box)return;
- if(!force&&homeCache&&(Date.now()-homeCacheAt)<10*60*1000){renderOfficialSailings(homeCache);return;}
- if(!force&&homeLoading)return; // 自動觸發不打斷進行中的一輪
- // 讀取中按重新讀取（force）＝取消這一輪、立刻重讀；舊輪靠 gen 失效，結果不覆蓋新輪
- const gen=++homeGen;
- homeLoading=true;
- const btn=document.getElementById('homeRefreshBtn');
- if(btn){btn.disabled=false;btn.textContent='🔄 重新讀取航班';}
- box.innerHTML='<div class="homeSrc">正在讀取官網目前開放航程…（讀太久可按「🔄 重新讀取航班」重讀）</div>';
- const startedAt=Date.now();
- const remainMs=function(){return HOME_LIMIT_MS-(Date.now()-startedAt);};
- try{
-  await Promise.race([loadTerminals(),sleep(Math.max(0,Math.min(5000,remainMs())))]);
-  if(gen!==homeGen)return;
-  // 帳戶讀取會讓官網頁面跳轉，跳轉會把已注入的讀取程式沖掉；
-  // 等帳戶讀完再注入，注入後若被沖掉（進度消失）就重新注入；全部計入 40 秒總上限
-  let reinjects=0,done=false,seenProgress=false,lostPolls=0,lastProgress='';
-  async function injectHome(){
-   for(let w=0;w<40&&acctRefreshing&&remainMs()>0&&gen===homeGen;w++)await sleep(500);
-   if(gen!==homeGen)return;
-   // HOMEJS 內部 partial 期限設在總上限前 5 秒，讓已抓到的部分能先回來
-   try{await exec('window.__sdHomeDeadlineMs='+Math.max(3000,remainMs()-5000)+';JSON.stringify({ok:true})');}catch(e){}
-   await exec(HOMEJS);seenProgress=false;lostPolls=0;
-  }
-  await injectHome();
-  while(!done&&remainMs()>0){
-   if(gen!==homeGen)return;
-   await sleep(500);
-   if(gen!==homeGen)return;
-   try{
-    const r=JSON.parse(await exec("JSON.stringify({done:!!window.__sdHomeResult,result:window.__sdHomeResult||null,progress:window.__sdHomeProgress||''})"));
-    if(gen!==homeGen)return;
-    if(!r.done){
-     if(r.progress){seenProgress=true;lostPolls=0;lastProgress=r.progress;}
-     else if(seenProgress)lostPolls++;
-     const secs=Math.round((Date.now()-startedAt)/1000);
-     box.innerHTML='<div class="homeSrc">'+escHtml(lastProgress||'正在讀取官網目前開放航程…')+'（已讀取 '+secs+' 秒，讀太久可按「🔄 重新讀取航班」重讀）</div>';
-     if(lostPolls>=4&&reinjects<3&&remainMs()>3000){
-      reinjects++;lastProgress='頁面跳轉，重新讀取官網航程…';
-      box.innerHTML='<div class="homeSrc">'+escHtml(lastProgress)+'</div>';
-      await injectHome();
-     }
-     continue;
-    }
-    done=true;
-    const x=JSON.parse(r.result);
-    if(x.ok&&x.sailings&&x.sailings.length){homeCache=x;homeCacheAt=Date.now();homeRetry=0;renderOfficialSailings(x);}
-    else homeFail(force,x.error||'official_no_sailings',gen);
-   }catch(e){}
-  }
-  if(gen!==homeGen)return;
-  if(!done)homeFail(force,'讀取逾時',gen);
- }catch(e){
-  if(gen!==homeGen)return;
-  homeFail(force,/not_logged_in/.test(String(e&&e.message||e))?'not_logged_in':String(e&&e.message||e),gen);
- }
- if(gen!==homeGen)return;
- homeLoading=false;
- if(btn){btn.disabled=false;btn.textContent='重新整理航班（抓官網最新）';}
-}
-function loadKeelung(force){return loadHomeSailings(force);}
-function shareImage(){const gs=groups();
- if(!gs.length){status('沒有可分享的結果，請先掃描');return;}
- const W=900,lineH=34;let lines=[];
- lines.push({t:'🚢 小新郵輪助手 掃描結果',b:1,s:30});
- gs.forEach(g=>{const o=g.first;lines.push({t:'',s:18});
-  lines.push({t:'📅 '+o.departureDate+'・'+portDisplay(o.port)+'出發',b:1,s:24});
-  lines.push({t:'🚢 '+zhText(o.itinerary),s:21});
-  const tl=terminalLabel(o);if(tl)lines.push({t:tl,s:20});
-  g.cabins.forEach(c=>lines.push({t:'🛏 '+zhText(c.cabinType)+'（'+occupancy(zhText(c.cabinType))+'）',s:20}));
-  lines.push({t:'⭐ 扣 '+o.cabinCredits+' 積分'+(o.totalPortChargesTWD!=null?'　💰 港務費 NT$'+o.totalPortChargesTWD:''),b:1,s:21});});
- const H=60+lines.length*lineH+40;
- const cv=document.createElement('canvas');cv.width=W;cv.height=H;
- const ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
- ctx.fillStyle='#eaf6ff';ctx.fillRect(0,0,W,54);
- let y=44;ctx.textBaseline='alphabetic';
- lines.forEach(L=>{ctx.font=(L.b?'800 ':'')+L.s+'px "Microsoft JhengHei",sans-serif';
-  ctx.fillStyle=L.b?'#123a5c':'#263238';ctx.fillText(L.t,36,y);y+=lineH;});
- const a=document.createElement('a');a.download='小新郵輪助手-掃描結果.png';
- a.href=cv.toDataURL('image/png');a.click();
- status('圖片已存好，可傳給同行親友');}
-async function startScan(){const ports=[...document.querySelectorAll('.portBox:checked')].map(b=>({raw:b.value,patterns:patterns(b.value)}));
- if(!ports.length){status('請至少勾一個港口');return;}
- const cfg={ports,passengers:+document.getElementById('pax').value,months:+document.getElementById('months').value};
- scanCancelled=false;selectedDates=null;payChecked={};
- document.getElementById('scanBtn').disabled=true;document.getElementById('stopBtn').style.display='inline-block';
- setProgress(2,'掃描準備中…',true);
- status('掃描中…');await loadWait('https://sdr.stardreamcruises.com/');
- await exec(FAST.replace('\\#(configJSON)',JSON.stringify(cfg)));
- let estTotal=0;
- for(let i=0;i<360;i++){await sleep(500);try{const o=JSON.parse(await exec("JSON.stringify({done:!!window.__sdFastResult,progress:window.__sdFastProgress||'',result:window.__sdFastResult||null})"));
-  if(!o.done){status(o.progress);
-   const m=String(o.progress).match(/已查 (\d+) 個航次/);
-   if(m){estTotal=Math.max(estTotal,+m[1]+10);setProgress(Math.min(95,(+m[1]/estTotal)*100),o.progress);}
-   else setProgress(Math.min(30,2+i/2),o.progress||'掃描中…');
-   continue;}
-  const r=JSON.parse(o.result);lastOffers=r.offers||[];
-  document.getElementById('scanBtn').disabled=false;document.getElementById('stopBtn').style.display='none';
-  setProgress(100,r.cancelled?'已停止掃描，保留已查結果':'掃描完成');
-  status((r.cancelled?'已停止，':'掃描完成，')+'查了 '+(r.checked||0)+' 個航次');
-  renderDateFilter();renderCards();saveHistory(cfg,groups().length);return;}catch(e){}}
- document.getElementById('scanBtn').disabled=false;document.getElementById('stopBtn').style.display='none';
- status('掃描逾時');}
-function isWeekend(d){const w=new Date(d+'T00:00:00').getDay();return w===0||w===5||w===6;}
-function groups(){const max=+document.getElementById('maxc').value,wk=document.getElementById('weekend').checked;
- let list=lastOffers.filter(o=>(!max||o.cabinCredits<=max)&&(!wk||isWeekend(o.departureDate))&&(!selectedDates||selectedDates.has(o.departureDate)));
- list.sort((a,b)=>String(a.departureDate).localeCompare(String(b.departureDate)));
- const map=new Map();list.forEach(o=>{const k=o.departureDate+'|'+o.port+'|'+o.itinerary;
-  if(!map.has(k))map.set(k,{first:o,cabins:[]});map.get(k).cabins.push(o);});
- const arr=[...map.values()];arr.sort((a,b)=>(bookedDates.has(b.first.departureDate)?1:0)-(bookedDates.has(a.first.departureDate)?1:0));return arr;}
+<section><h2>📣 代查房／代訂房</h2><p>不會用程式沒關係！幫你查探索星號房間和積分；代查首次免費，代訂費用洽詢。 LINE 聯繫 <a href="https://lin.ee/96I2R0O" target="_blank" rel="noopener">@577nxwzp</a></p><p>✅ 付費 NT$100 綁機器開啟全功能，含查房攻略聊天室已訂房間查看付款方式</p><p>📖 推薦搭配：<a href="guide.html">探索星號完整攻略</a>——登船流程、房型、餐廳、積分、港口玩法一次看懂。</p><p style="text-align:center"><a href="https://lin.ee/96I2R0O" target="_blank" rel="noopener" style="display:inline-block;background:#06c755;color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:18px">💬 加入 LINE 好友 @577nxwzp</a></p><p style="text-align:center"><a href="https://lin.ee/96I2R0O" target="_blank" rel="noopener"><img src="https://qr-official.line.me/gs/M_577nxwzp_GW.png?oat_content=qr" alt="LINE 好友 QR code @577nxwzp" width="180" height="180" loading="lazy" style="background:#fff;padding:8px;border-radius:12px"></a><br><b>掃描 QR code 加 LINE 好友，代查房／代訂房直接聊</b></p></section><section id="features"><h2>✨ 有什麼功能</h2><div class="grid">
+<div class="card"><b>📅 航程一次查</b><br>選港口、人數，掃描未來航程與出發日期，照日期排好。</div>
+<div class="card"><b>🛏 房型與扣分</b><br>每個航程顯示房型、扣多少客房積分、港務費多少。</div>
+<div class="card"><b>💰 付款方式</b><br>按一下查港務費能用信用卡、客房積分還是獎賞積分付。</div>
+<div class="card"><b>🧾 已訂房間</b><br>登入後看帳戶積分與已訂、已完成的房間紀錄。</div>
+<div class="card"><b>👤 儲存多組帳號</b><br>多組會員帳號存起來，點選自動填入，登入更方便。</div>
+<div class="card"><b>🗓️ 航程表（v1.8.25 新功能）</b><br>查看停靠港時間與碼頭地址，行程一目了然。</div><div class="card"><b>💳 付款方式金額全標（v1.8.25 新功能）</b><br>各付款方式要付多少金額全部標清楚，不再猜。</div><div class="card"><b>🖼️ 結果存圖片分享（v1.8.25 新功能）</b><br>查詢結果一鍵存成圖片，方便分享給朋友。</div><div class="card"><b>🏠 首頁官網航班（v1.8.25 新功能）</b><br>首頁直接看官網目前開放的航班。</div><div class="card"><b>📅 日期逐日勾選（v1.8.25 新功能）</b><br>日期可逐日勾選，想查哪幾天自己選；還有房型人數、搜尋進度百分比＋停止、最近 5 筆紀錄、查看乘客與哪上哪下標籤。</div><div class="card"><b>💬 聊天室</b><br>同船旅客即時交流、分享資訊，上船前後都能聊。</div><div class="card"><b>🔄 線上更新</b><br>有新版開程式會提示，自己選要不要更新，不更新也能用。</div>
+<div class="card"><b>🗺 攻略分頁</b><br>程式內直接看探索星號攻略，不用另外開網頁找。</div>
+<div class="card"><b>🎛 篩選功能</b><br>可篩扣分上限、只看週五六日出發，快速找到適合的航程。</div>
+<div class="card"><b>📤 匯出分享</b><br>掃描結果可複製成文字，傳給朋友一起看。</div>
+<div class="card"><b>⚓ 港口自動掃描</b><br>每個時期港口不一樣，程式先掃出目前港口再讓你選，全中文顯示。</div>
+<div class="card"><b>👑 皇宮房型標色</b><br>皇宮房紫色、行政房金色，一眼分得出來；結果顯示共有幾個航次。</div>
+<div class="card"><b>🔐 付費自動解鎖</b><br>付費後自動解鎖全功能，綁定這台機器，之後開程式直接用。</div>
+</div></section>
 
-let terminalsMap=null;
-async function loadTerminals(){if(terminalsMap)return;try{const r=await fetch('https://xiaoxin-chat.rong0912236207.workers.dev/terminals');const j=await r.json();if(j&&j.ok&&j.terminals){terminalsMap=j.terminals;if(lastOffers&&lastOffers.length)renderCards();}}catch(e){}}
-function addDays(dstr,n){const p=String(dstr).split('-');const d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
-function terminalLabel(o){if(!terminalsMap||portDisplay(o.port)!=='基隆')return'';
- const it=itinByDate(o.departureDate);
- let nights=it?it.days.length-1:null;
- if(nights==null){const name=String(o.itinerary||'');let m=name.match(/(\d+)\s*(?:晚|Nights?)/i)||name.match(/(\d+)N\b/);
-  if(m)nights=+m[1];else{m=name.match(/(\d+)\s*天/);if(m)nights=+m[1]-1;}}
- return terminalLabelFor(o.departureDate,nights);}
-function renderCards(){lastGroups=groups();
- document.getElementById('resultHead').textContent='掃描結果（共 '+lastGroups.length+' 個航次）';
- const box=document.getElementById('results');box.innerHTML='';payBtns.clear();
- lastGroups.forEach((g,idx)=>{const o=g.first;const card=document.createElement('div');card.className='card';
-  let h=(bookedDates.has(o.departureDate)?'<div class="bookedTag">🧾 您已預訂這班</div>':'')+'<div class="date">📅 '+o.departureDate+'・'+escHtml(portDisplay(o.port))+'出發</div><div class="itin">🚢 '+escHtml(zhText(o.itinerary))+'</div>';const tl=terminalLabel(o);if(tl)h+='<div class="terminal">'+escHtml(tl)+'</div>';
-  h+='<div class="cabins">';g.cabins.forEach(c=>{const zhCabin=zhText(c.cabinType);const cls=zhCabin.includes('皇宮')?'palace':zhCabin.includes('行政')?'exec':'cabin';
-   h+='<div class="'+cls+'">🛏 '+escHtml(zhCabin)+' <span class="occ">'+occupancy(zhCabin)+'</span></div>';});h+='</div>';
-  h+='<div class="credits">⭐ 扣 '+o.cabinCredits+' 積分</div>';
-  if(o.totalPortChargesTWD!=null)h+='<div class="charge">💰 港務費：NT$'+o.totalPortChargesTWD+'（'+document.getElementById('pax').value+' 人合計）</div>';
-  if(o.portOffset)h+='<div class="pay">✅ 港務費可用客房積分折抵</div>';
-  card.innerHTML=h;
-  const ib=document.createElement('button');ib.className='btn2';ib.textContent='🗓️ 查看航程表';
-  ib.setAttribute('data-date',o.departureDate);ib.setAttribute('data-port',o.port||'');ib.setAttribute('data-itin',o.itinerary||'');
-  ib.onclick=function(){toggleItinEl(ib);};
-  const ibox=document.createElement('div');ibox.style.display='none';
-  card.appendChild(ib);card.appendChild(ibox);
-  const b=document.createElement('button');b.className='btn';const payKey=o.departureDate+'|'+o.itinerary;b.textContent='查看付款方式（港務費能不能用積分抵）'+(payChecked[payKey]?' ✓已查詢':'');
-  const out=document.createElement('div');out.className='pay';
-  b.onclick=()=>checkPay(o,out,b,payKey);payBtns.set(b,payKey);
-  if(payStatus[payKey]){out.textContent=payStatus[payKey];b.disabled=true;b.textContent='查看付款方式（'+(payRunningKey===payKey?'查詢中':'查詢中，請稍等')+'）';}
-  else if(payChecked[payKey])out.textContent=payChecked[payKey];
-  card.appendChild(b);card.appendChild(out);box.appendChild(card);});refreshPayBtns();}
-function fmtMoney(amount,currency){
- const n=parseFloat(amount);if(!isFinite(n))return null;
- const c=(currency==null?'':String(currency).trim());
- const cur=(c===''||c==='null'||c==='undefined'||c==='TWD'||c==='NT$')?'NT$':c==='HKD'?'HK$':c==='SGD'?'S$':c+' ';
- return cur+n.toLocaleString('zh-TW');
-}
-function formatPayText(x){
- if(!x||!x.ok)return '';
- const a=x.amounts||{};
- function line(icon,label,enabled,amtObj,unit){
-  if(!enabled)return '❌ '+label+'：不可用';
-  const amt=amtObj?amtObj.amount:null;
-  if(amt==null||!isFinite(parseFloat(amt)))return '✅ '+label+'：可用，金額查不到（官方回傳沒有金額欄位）';
-  if(unit==='money')return '✅ '+label+'：'+(fmtMoney(amt,amtObj.currency)||amt);
-  return '✅ '+label+'：扣 '+parseFloat(amt).toLocaleString('zh-TW')+' '+unit;
- }
- let t='💰 港務費付款方式（以 1 人查，官方付款流程回傳）：\n'
-  +line('💳','信用卡',x.credit_card,a.credit_card,'money')+'\n'
-  +line('⭐','客房積分',x.rwcc_points,a.rwcc_points,'分')+'\n'
-  +line('🎁','獎賞積分',x.genting_points,a.genting_points,(a.genting_points&&a.genting_points.currency&&a.genting_points.currency!=='null')?a.genting_points.currency:'HKD');
- if(x.gratuity&&isFinite(parseFloat(x.gratuity.amount))){
-  t+='\n🧾 服務費：'+(fmtMoney(x.gratuity.amount,x.gratuity.currency)||x.gratuity.amount)
-   +(x.cabinType?'（查詢房型：'+zhText(x.cabinType)+'；官方回傳金額，未註明每人或合計）':'（官方回傳金額，未註明每人或合計）');
- }else{
-  t+='\n🧾 服務費：金額查不到（官方回傳沒有服務費金額欄位）';
- }
- return t;
-}
-let payQueue=[],payRunning=false,payRunningKey=null,payStatus={},payGenCounter=0;
-// v1.8.25 查付款冷卻：查完一個，全部查付款按鈕鎖定 20 秒並顯示倒數，倒數完才能點下一個（不排隊）
-let payCooldownUntil=0,payCooldownTimer=null;const payBtns=new Map();
-function payCooldownLeft(){return Math.max(0,Math.ceil((payCooldownUntil-Date.now())/1000));}
-function refreshPayBtns(){const left=payCooldownLeft();
- payBtns.forEach((key,btn)=>{if(!btn.isConnected){payBtns.delete(btn);return;}
-  if(payRunningKey===key){btn.disabled=true;btn.textContent='查看付款方式（查詢中）';}
-  else if(left>0){btn.disabled=true;btn.textContent='查看付款方式（請等 '+left+' 秒再查下一個）';}
-  else if(payRunning){btn.disabled=true;btn.textContent='查看付款方式（查詢中，請稍等）';}
-  else{btn.disabled=false;btn.textContent='查看付款方式（港務費能不能用積分抵）'+(payChecked[key]?' ✓已查詢':'');}});}
-function startPayCooldown(){payCooldownUntil=Date.now()+20000;refreshPayBtns();
- if(payCooldownTimer)clearInterval(payCooldownTimer);
- payCooldownTimer=setInterval(()=>{refreshPayBtns();if(payCooldownLeft()<=0){clearInterval(payCooldownTimer);payCooldownTimer=null;refreshPayBtns();}},250);}
-async function checkPay(o,out,btn,payKey){
- if(payStatus[payKey]||payRunning||payCooldownLeft()>0){refreshPayBtns();return;}
- payRunning=true;payRunningKey=payKey;refreshPayBtns();
- if(!await Promise.race([isUnlocked(),sleep(8000).then(()=>false)])){payRunning=false;payRunningKey=null;refreshPayBtns();setAppLocked(true);document.getElementById('unlockMsg').textContent='付費 NT$100 一次綁定這台機器，開啟後所有功能都能使用。';return;}
- payStatus[payKey]='查付款方式中…';
- if(out)out.textContent=payStatus[payKey];
- refreshPayBtns();
- try{await checkPayOne({o,out,btn,payKey});}catch(e){}
- delete payStatus[payKey];payRunning=false;payRunningKey=null;
- startPayCooldown(); // 查完（含成功/失敗/逾時/被擋）一律冷卻 20 秒倒數
-}
-async function checkPayOne(job){
- const o=job.o,out=job.out,btn=job.btn,payKey=job.payKey;
- const gen=++payGenCounter;
- const payload={departureDate:o.departureDate,itinerary:o.itinerary,port:portDisplay(o.port),rawPort:o.port,currency:o.currency||null,payGen:gen};
- const t0=Date.now();let step='';
- const setOut=t=>{payStatus[payKey]=t;if(out)out.textContent=t;};
- const execT=(js,ms)=>Promise.race([exec(js),sleep(ms).then(()=>{throw new Error('exec逾時');})]);
- setOut('查付款方式中…');
- try{await execT(PAYJS.replace('\\#(offerJSON)',JSON.stringify(payload)),5000);}catch(e){}
- for(let i=0;i<100;i++){await sleep(500);try{const r=JSON.parse(await execT("JSON.stringify({done:!!window.__sdPayResult&&window.__sdPayGen==="+gen+",result:window.__sdPayResult||null,step:window.__sdPayStep||''})",3000));
-  if(!r.done){step=r.step;const sec=Math.round((Date.now()-t0)/1000);
-   setOut('查付款方式中…'+step+'（已等 '+sec+' 秒'+(sec>=15?'，官方較慢，請稍等':'')+'）');continue;}
-  const x=JSON.parse(r.result);
-  const payText=x.ok?formatPayText(x)
-   :(/429|too many requests/i.test(x.error||'')?'官方暫時擋住查詢（查太頻繁），不是程式壞掉。請等幾分鐘再查，不要連續按':'查不到付款方式（'+x.error+'）');
-  if(out)out.textContent=payText;
-  if(btn){btn.disabled=false;btn.textContent='查看付款方式（港務費能不能用積分抵）'+(x.ok?' ✓已查詢':'');}
-  if(x.ok&&payKey)payChecked[payKey]=payText;
-  return /429|too many requests/i.test(x.error||'');}catch(e){}}
- try{await execT("if(window.__sdPayAbort)window.__sdPayAbort();window.__sdPayGen=0;'aborted'",2000);}catch(e){}
- if(out)out.textContent='查付款方式逾時（卡在：'+step+'），已自動停止，不用重開程式。請等一下再點這筆，或先查其他航程';
- if(btn){btn.disabled=false;btn.textContent='查看付款方式（港務費能不能用積分抵）';}
- return false;
-}
-function exportResults(){let s='小新郵輪助手結果\n';
- groups().forEach(g=>{const o=g.first;s+='\n'+o.departureDate+'・'+portDisplay(o.port)+'出發\n'+zhText(o.itinerary)+'\n';
-  g.cabins.forEach(c=>s+=zhText(c.cabinType)+'\n');s+='扣 '+o.cabinCredits+' 積分\n';
-  if(o.totalPortChargesTWD!=null)s+='港務費 NT$'+o.totalPortChargesTWD+'\n';});
- navigator.clipboard.writeText(s);status('結果已複製，可貼到 LINE 分享');}
-async function refreshBookings(){status('正在讀取訂房紀錄…');await loadWait('https://sdr.stardreamcruises.com/my-account');
- for(let i=0;i<8;i++){try{
-  await exec("(function(){var els=document.querySelectorAll('button,a,[role=tab],.ant-tabs-tab');for(var i=0;i<els.length;i++){var t=(els[i].innerText||'').trim();if(/已完成|Completed|全部|All/i.test(t)&&t.length<20)els[i].click();}})()");
-  await sleep(800);const arr=JSON.parse(await exec(LIB+BOOKJS));
-  if(arr.length){bookedDates=new Set(arr.map(o=>fmtBookingDate(o.departureDate)).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)));if(lastOffers.length)renderCards();
-   const bbox=document.getElementById('bookings');bbox.innerHTML='';
-   arr.forEach(o=>{const card=document.createElement('div');card.className='card';
-    const depDate=fmtBookingDate(o.departureDate);
-    let h='🧾 '+escHtml(o.bookingNumber);
-    if(o.status)h+='<div class="pay">'+escHtml(zhText(o.status))+'</div>';
-    if(o.vessel)h+='<div>🚢 '+escHtml(zhText(o.vessel))+'</div>';
-    if(o.itinerary)h+='<div class="itin">🚢 '+escHtml(zhText(o.itinerary))+'</div>';
-    if(o.departingPort)h+='<div>出發港口：'+escHtml(portDisplay(o.departingPort))+'</div>';
-    if(o.departureDate)h+='<div>📅 出發日期：'+escHtml(depDate)+'</div>';
-    card.innerHTML=h;
-    const pb=document.createElement('button');pb.className='btn2';pb.textContent='👥 查看乘客';
-    const pout=document.createElement('div');pout.className='passBox';
-    pb.onclick=function(){viewPassengers(o.bookingNumber,pb,pout);};
-    card.appendChild(pb);card.appendChild(pout);
-    if(/^\d{4}-\d{2}-\d{2}$/.test(depDate)){
-     const ib=document.createElement('button');ib.className='btn2';ib.textContent='🗓️ 查看航程表';
-     ib.setAttribute('data-date',depDate);ib.setAttribute('data-port',o.departingPort||'基隆');ib.setAttribute('data-itin',o.itinerary||'');
-     ib.onclick=function(){toggleItinEl(ib);};
-     const ibox=document.createElement('div');ibox.style.display='none';
-     card.appendChild(ib);card.appendChild(ibox);
-    }
-    bbox.appendChild(card);});
-   status('訂房紀錄已更新，共 '+arr.length+' 筆');return;}}catch(e){} await sleep(1500);}
- status('讀不到訂房紀錄，請先登入再重新整理');}
-function accounts(){try{return JSON.parse(localStorage.getItem('accounts')||'[]');}catch(e){return[];}}
-function saveAccounts(a){localStorage.setItem('accounts',JSON.stringify(a));renderAccounts();}
-function renderAccounts(){const a=accounts();
- document.getElementById('savedList').innerHTML=a.length?a.map((x,i)=>'<button class="btn2" onclick="fillAccount('+i+')">'+(x.nick||x.id)+'</button>').join(''):'尚無已儲存帳號，到設定新增。';
- document.getElementById('settingsAccounts').innerHTML=a.map((x,i)=>'<div>'+(x.nick||'')+' '+x.id+' <button class="btn2" onclick="delAccount('+i+')">刪除</button></div>').join('');}
-function addAccount(){const id=document.getElementById('mid').value.trim(),pin=document.getElementById('pin').value;
- if(!id||!pin)return;const a=accounts();a.push({nick:document.getElementById('nick').value.trim(),id,pin});saveAccounts(a);status('帳號已儲存（只存在這台電腦）');}
-function delAccount(i){const a=accounts();a.splice(i,1);saveAccounts(a);}
-async function fillAccount(i){const x=accounts()[i];if(!x)return;
- await loadWait('https://sdr.stardreamcruises.com/login');
- const js=`(function(){function set(el,v){if(!el)return;var d=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value');if(d&&d.set)d.set.call(el,v);else el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
- var inputs=[...document.querySelectorAll('input')];
- var idEl=inputs.find(e=>/會員|Member|Membership/i.test(e.placeholder||''))||inputs.find(e=>e.type==='text');
- var pinEl=inputs.find(e=>e.type==='password')||inputs.find(e=>/PIN/i.test(e.placeholder||''));
- set(idEl,${JSON.stringify('__ID__')});set(pinEl,${JSON.stringify('__PIN__')});return !!(idEl&&pinEl);})()`
-  .replace('__ID__',x.id).replace('__PIN__',x.pin);
- try{await exec(js);status('已自動填入，請完成驗證後按登入');}catch(e){status('自動填入失敗，請手動輸入');}}
-async function logout(){if(window.desktop&&window.desktop.logout)await window.desktop.logout();
- await loadWait('https://sdr.stardreamcruises.com/login');status('已登出');show('login');renderHistory();homeCache=null;homeCacheAt=0;loadHomeSailings(true);}
-document.getElementById('maxc').onchange=renderCards;document.getElementById('weekend').onchange=renderCards;
-show('login');renderHistory();
 
-async function checkLicense(){
- if(!window.desktop||!window.desktop.licenseStatus)return;
- try{const s=await window.desktop.licenseStatus();
-  document.getElementById('machineCode').textContent=s.machineCode;
-  window.__manualActivated=!!s.activated;window.__machineCode=s.machineCode||'';document.getElementById('machineCode2').textContent=s.machineCode;return s;
- }catch(e){document.getElementById('lockErr').textContent='授權檢查失敗，請重新開啟程式。';return null;}
-}
-async function copyMachine(){const t=document.getElementById('machineCode').textContent;
- if(window.desktop&&window.desktop.copyText)await window.desktop.copyText(t);
- document.getElementById('lockErr').style.color='#14823c';document.getElementById('lockErr').textContent='機器碼已複製';}
-async function doActivate(){const code=document.getElementById('actCode').value.trim();
- const err=document.getElementById('lockErr');err.style.color='#c81e1e';
- if(!code){err.textContent='請輸入啟動碼。';return;}
- const r=await window.desktop.activate(code);
- if(r&&r.ok){window.__manualActivated=true;unlockApp('授權成功，全部功能已開啟');}
- else err.textContent=(r&&r.error)||'啟動碼不正確。';}
 
-const UNLOCK_API='https://xiaoxin-unlock.rong0912236207.workers.dev';
-let appUnlocked=false,appGateStarted=false;
-function legacyDeviceId(){let id=localStorage.getItem('deviceIdTest1817');if(!id){id='dev-'+crypto.randomUUID();localStorage.setItem('deviceIdTest1817',id);}return id;}
-function machineDeviceId(){const code=String(window.__machineCode||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();return code?'machine-'+code:'';}
-function deviceId(){return machineDeviceId()||legacyDeviceId();}
-function unlockCandidates(){return [...new Set([machineDeviceId(),legacyDeviceId()].filter(Boolean))];}
-function setAppLocked(locked){
- document.getElementById('unlock').style.display=locked?'flex':'none';
- document.body.style.overflow=locked?'hidden':'';
- document.querySelectorAll('header,nav,main,#updateBar').forEach(el=>{try{el.inert=locked;}catch(e){} el.style.pointerEvents=locked?'none':'';});
-}
-function unlockApp(message){
- if(appUnlocked)return true;
- appUnlocked=true;setAppLocked(false);
- document.querySelectorAll('webview[data-src]').forEach(el=>{if(!el.getAttribute('src'))el.setAttribute('src',el.dataset.src);});
- show('login');renderHistory();checkUpdate();loadTerminals();setTimeout(function(){loadHomeSailings(false);},2000);
- status(message||'已解鎖，全部功能都能使用');return true;
-}
-async function ensureMachineCode(){if(window.__machineCode)return window.__machineCode;try{await checkLicense();}catch(e){}return window.__machineCode||'';}
-async function isUnlocked(){
- if(appUnlocked||window.__manualActivated||window.__testManualUnlocked)return true;
- if(localStorage.getItem('unlockToken'))return true;
- try{await checkLicense();}catch(e){}
- if(window.__manualActivated)return true;
- return await checkUnlock(false);
-}
-async function checkUnlock(manual){
- await ensureMachineCode();
- let reached=false;
- for(const id of unlockCandidates()){
-  try{
-   const r=await(await fetch(UNLOCK_API+'/api/status?deviceId='+encodeURIComponent(id))).json();reached=true;
-   if(r.activated){localStorage.setItem('unlockToken',r.token||'activated');localStorage.setItem('unlockBoundDeviceId',id);unlockApp('已付費解鎖，全部功能都能使用');return true;}
-  }catch(e){}
- }
- if(manual)document.getElementById('unlockMsg').textContent=reached?'這台機器尚未付費解鎖，付完請稍等再按重新檢查。':'連不上伺服器，請檢查網路後按重新檢查。';
- return false;
-}
-async function gateApp(){
- if(appGateStarted)return;appGateStarted=true;setAppLocked(true);
- if(localStorage.getItem('unlockToken')){unlockApp('已付費解鎖，全部功能都能使用');return;}
- try{await checkLicense();}catch(e){}
- if(window.__manualActivated){unlockApp('已啟用，全部功能都能使用');return;}
- if(await checkUnlock(false))return;
- document.getElementById('unlockMsg').textContent='這台機器尚未付費。付費 NT$100 一次綁定這台機器，開啟後所有功能都能使用。';
-}
-async function startPay(){
- const msg=document.getElementById('unlockMsg');msg.textContent='正在建立訂單…';await ensureMachineCode();
- try{
-  const r=await(await fetch(UNLOCK_API+'/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deviceId:deviceId()})})).json();
-  if(r.alreadyActivated){await checkUnlock(true);return;}
-  if(!r.ok)throw new Error(r.error||'order failed');
-  const f=document.createElement('form');f.method='POST';f.action=r.action;f.target='_blank';
-  for(const k in r.params){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=r.params[k];f.appendChild(i);}
-  document.body.appendChild(f);f.submit();
-  msg.textContent='已開啟綠界付款頁，付完回到程式會自動解鎖全部功能（正在確認付款…）';
-  let n=0;const t=setInterval(async()=>{if(await checkUnlock(false)||++n>60)clearInterval(t);},3000);
- }catch(e){msg.textContent='建立訂單失敗：'+e.message;}
-}
-async function doActivate2(){const code=document.getElementById('actCode2').value.trim();const r=await window.desktop.activate(code);if(r&&r.ok){window.__manualActivated=true;window.__testManualUnlocked=true;unlockApp('啟動成功，全部功能已開啟');}else document.getElementById('unlockMsg').textContent=(r&&r.error)||'啟動碼不正確。';}
-function clearUnlockForTest(){localStorage.removeItem('unlockToken');localStorage.removeItem('unlockBoundDeviceId');localStorage.removeItem('deviceId');localStorage.removeItem('deviceIdTest1817');window.__testManualUnlocked=false;alert('已清除本機付費解鎖狀態，重開程式會先跳付費視窗。');}
+<section id="install"><h2>💻 安裝使用說明</h2>
+<div class="grid">
+<div class="card"><b>🪟 Windows 安裝</b>
+<ol>
+<li>按上方「Windows 版下載」，下載完成後開啟檔案（如果是壓縮檔，先解壓縮再開啟裡面的程式）。</li>
+<li>如果跳出藍色保護畫面，點「更多資訊」→「仍要執行」。</li>
+<li>開啟程式付費，付款完成自動解鎖全功能。</li>
+<li>解鎖後這台機器開程式直接用。</li>
+</ol></div>
+<div class="card"><b>🍎 Mac 安裝</b>
+<ol>
+<li>按上方「Mac 版下載」，打開下載的 .dmg 檔案。</li>
+<li>把程式圖示拖進「應用程式（Applications）」資料夾，不要直接在下載視窗裡開。</li><li>拖好後，把 .dmg 視窗關掉（或推出 .dmg），再到「應用程式」開啟程式；找不到程式時到「應用程式」找，不要在「下載」資料夾找。</li>
+<li>到「應用程式」開啟程式；如果跳出被擋的警告，先按「完成」，不要按丟到垃圾桶。</li>
+<li>打開系統設定，左邊搜尋「隱私權」，進「隱私權與安全性」，拉到最下面按「仍要開啟」，再開一次程式。</li>
+<li>開啟程式付費，付款完成自動解鎖全功能。</li>
+</ol></div>
+</div>
+<div class="card" style="margin-top:16px"><b>🍎 Mac 更新新版（不是自動更新，要自己下載覆蓋）</b><ol><li>開程式時如果跳出有新版本，按「立即更新」下載新版 .dmg；也可以到這個網站按上方「Mac 版下載」。</li><li>打開下載的 .dmg，把程式拖進「應用程式」。</li><li>跳出取代提示時，按「取代」。</li><li>到「應用程式」重新開啟程式，就是新版了；帳號和設定都還在。</li><li>新版第一次開啟如果被擋，到系統設定 → 隱私權與安全性 → 按「仍要開啟」一次即可。</li><li>更新不強制，不更新舊版也能照常使用。</li></ol></div><h3 style="color:#174ea6">🔍 登入與查詢步驟</h3>
+<ol>
+<li><b>登入：</b>到「登入」分頁，輸入自己的會員編號和 PIN，完成「我不是機器人」驗證後按登入。</li>
+<li><b>儲存帳號：</b>在「設定」可以存多組帳號，之後點選就自動填入，不用每次重打；密碼只存在你自己的電腦或手機。</li>
+<li><b>查房間：</b>到「查房間」先掃描目前港口，選港口、人數和月份，按掃描，等結果出來。</li>
+<li><b>看結果：</b>結果照日期排好，每個航程顯示房型、扣多少積分、港務費多少，皇宮房和行政房有顏色標示。</li>
+<li><b>查付款方式：</b>想知道港務費能不能用積分抵，點該航程的「查看付款方式」，等幾秒會顯示信用卡、客房積分、獎賞積分哪幾種能用（✅ 可以、❌ 不行）。不要連續一直按，查太頻繁官方會暫時擋住，等幾分鐘再查。</li>
+<li><b>其他：</b>「訂房」分頁看已訂和已完成的紀錄；「攻略」分頁看探索星號攻略；有新版開程式會提示，自己選要不要更新。</li>
+</ol>
+</section>
 
-let _updateUrl='',_updateVersion='';
-function dismissUpdate(){
- try{if(_updateVersion)localStorage.setItem('dismissedUpdateVersion',_updateVersion);}catch(e){}
- document.getElementById('updateBar').style.display='none';
-}
-async function checkUpdate(manual){
- if(!window.desktop||!window.desktop.checkUpdate){if(manual)document.getElementById('updateCheckResult').textContent='目前無法檢查更新。';return;}
- try{
-  const r=await window.desktop.checkUpdate();
-  if(r&&r.hasUpdate&&r.url){
-   _updateUrl=r.url;_updateVersion=String(r.latest||'');
-   let dismissed='';
-   try{dismissed=localStorage.getItem('dismissedUpdateVersion')||'';}catch(e){}
-   if(!manual&&dismissed===_updateVersion)return;
-   document.getElementById('updateText').textContent='有新版 v'+r.latest+'（目前 v'+r.current+'）'+(r.notes?'：'+r.notes:'');
-   if(r.platform==='darwin')document.getElementById('updateHint').textContent='更新不是強制：不更新也能照常使用。按「立即更新」會下載新版並開啟，請把 App 拖進 Applications 覆蓋舊版；按「稍後再說」這個版本就不會再提醒，想更新時到設定按「檢查更新」。';
-   document.getElementById('updateBar').style.display='block';
-   if(manual)document.getElementById('updateCheckResult').textContent='有新版 v'+r.latest+'，可按上方「立即更新」，不更新也能照常使用。';
-  }else if(manual){
-   document.getElementById('updateCheckResult').textContent=(r&&r.ok)?'已是最新版 v'+r.current+'。':'檢查更新失敗，請確認網路後再試。';
-  }
- }catch(e){if(manual)document.getElementById('updateCheckResult').textContent='檢查更新失敗，請確認網路後再試。';}
-}
-async function manualCheckUpdate(){
- const el=document.getElementById('updateCheckResult');el.textContent='檢查中…';
- await checkUpdate(true);
-}
-if(window.desktop&&window.desktop.onUpdateProgress){
- window.desktop.onUpdateProgress(p=>{
-  const t=document.getElementById('updateText'),b=document.getElementById('updateBtn');
-  if(p.stage==='downloading'){b.disabled=true;b.textContent='下載中 '+(p.percent||0)+'%';}
-  else if(p.stage==='restarting'){t.textContent='下載完成，正在自動更新並重新開啟…';b.textContent='更新中…';}
-  else if(p.stage==='downloaded'){t.textContent='新版已下載並開啟，請把 App 拖進 Applications 覆蓋舊版。';b.disabled=false;b.textContent='立即更新';}
-  else if(p.stage==='error'){t.textContent='更新失敗：'+(p.error||'請再試一次');b.disabled=false;b.textContent='立即更新';}
- });
-}
-async function downloadUpdate(){
- const b=document.getElementById('updateBtn');b.disabled=true;b.textContent='準備更新…';
- try{
-  const r=await window.desktop.installUpdate();
-  if(r&&r.ok&&r.message)document.getElementById('updateText').textContent=r.message;
-  if(!r||!r.ok){const em=(r&&r.error)||'請再試一次';document.getElementById('updateText').textContent=/正在更新|更新中/.test(em)?'更新進行中，請稍等一下，不要重複按。':'更新失敗：'+em;b.disabled=/正在更新|更新中/.test(em);b.textContent=/正在更新|更新中/.test(em)?'更新中…':'立即更新';}
- }catch(e){document.getElementById('updateText').textContent='更新失敗，請再試一次。';b.disabled=false;b.textContent='立即更新';}
-}
-gateApp();
-</script><div style="margin:16px 0;font-size:18px;line-height:1.7;text-align:left"><h3>📱 安卓版安裝（v3.41）</h3><ol><li>請用 Chrome 開這個下載頁，不要在 LINE 裡直接下載安裝，LINE 內建瀏覽器常常裝不起來。</li><li>按「安卓版下載 v3.41」，等檔案下載完成。</li><li>點下載好的檔案安裝。如果手機跳出「不允許安裝未知應用程式」，按「設定」，把 Chrome 的「允許安裝未知應用程式」打開，再回來繼續安裝。</li><li>安裝好打開程式，付費 NT$100 自動解鎖全功能；也可以用作者給的啟動碼開通。</li><li>電腦版和安卓版分開綁機器：電腦付過 NT$100，安卓版另外付 NT$100，反過來也一樣。換手機要重新付。</li><li>之後有新版，回下載頁下載新版直接覆蓋安裝，不要先刪舊版，帳號和解鎖狀態保留、不用再付費。</li><li>登入後閒置太久查房或查付款卡住，先重新登入再查，不要連續一直按。</li></ol></div></body></html>
+<section><h2>❓ 常見問題</h2>
+<details><summary>付費後怎麼解鎖？</summary><p>在程式內付費，付款完成自動解鎖全功能。</p></details>
+<details><summary>換電腦或換手機還能用嗎？</summary><p>付費綁定這台機器。換機器請留言洽詢。</p></details>
+<details><summary>帳號密碼會被看到嗎？</summary><p>登入是在官方網站頁面輸入，驗證也由你自己完成。儲存的帳號只存在你自己的電腦或手機裡。</p></details>
+<details><summary>更新一定要更新嗎？</summary><p>不強制。有新版只會提示，你可以稍後再說，舊版照常使用。</p></details>
+<details><summary>Mac 第一次打開被擋怎麼辦？</summary><p>先把程式拖進「應用程式」，開啟被擋後先按「完成」，不要丟垃圾桶；再到系統設定 → 隱私權與安全性 →「仍要開啟」，然後重新開啟程式。</p></details><details><summary>Mac 怎麼更新？</summary><p>Mac 不是自動更新，要自己下載覆蓋：開程式跳出有新版本時按「立即更新」下載新版 .dmg（或到本網站按「Mac 版下載」），打開 .dmg 把程式拖進「應用程式」，跳出提示按「取代」，再到「應用程式」重開就是新版，帳號設定都還在。更新不強制。</p></details>
+</section>
+
+<section><h2>💬 聯絡客服</h2>
+<p>聯絡客服 LINE 商家：<a href="https://lin.ee/96I2R0O">@577nxwzp</a>（點此加入好友）</p>
+<p>付費啟用有問題，可在此留言洽詢。</p></section>
+
+<footer>小新郵輪助手電腦版＋安卓版｜作者：小新<br>
+免責聲明：本程式為非官方查詢工具，與麗星郵輪、星夢郵輪無隸屬或合作關係；航程、房型、積分與費用請以官方網站及船上公告為準。</footer>
+</main></body></html>
