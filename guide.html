@@ -1020,11 +1020,11 @@ body.in-page main.wrap section.active{display:block!important;margin-top:10px}
 <label>匯率 ¥1=NT$ <input id="fx" type="number" value="0.20" step="0.01" style="font-size:20px;width:90px"></label>
 <button onclick="calcTotal()" style="font-size:20px;padding:8px 20px">試算</button>
 <div id="calcResult" style="margin-top:16px;font-weight:700"></div>
-<p>港務費 NT$650/人/晚；房型服務費：內側／海景 NT$600、露台 NT$800、皇宮 NT$1,000（每人每晚）；日本出國稅 ¥3,000/人收一次。</p>
+<p>燃油費 NT$450/人/晚；港務費 NT$650/人/晚（會員另算）；房型服務費：內側／海景 NT$600、露台 NT$800、皇宮 NT$1,000（每人每晚）；日本出國稅 ¥3,000/人收一次。</p>
 <p>行程票券：<a href="https://www.kkday.com/zh-tw/product/productlist?keyword=%E6%B2%96%E7%B9%A9&cid=28986" target="_blank" rel="noopener">KKday 沖繩</a> ｜ <a href="https://www.klook.com/zh-TW/search/result/?query=%E6%B2%96%E7%B9%A9&aid=148847" target="_blank" rel="noopener">Klook 沖繩</a></p>
 </section>
 <script>
-function calcTotal(){var n=+document.getElementById('nights').value||0,p=+document.getElementById('people').value||0,s=+document.getElementById('svc').value||0,fx=+document.getElementById('fx').value||0.2;var port=650*n*p,svc=s*n*p,tax=3000*fx*p,total=port+svc+tax;document.getElementById('calcResult').textContent='港務費 NT$'+port.toLocaleString()+' + 服務費 NT$'+svc.toLocaleString()+' + 日本出國稅約 NT$'+Math.round(tax).toLocaleString()+' = 總計約 NT$'+Math.round(total).toLocaleString();}
+function calcTotal(){var n=+document.getElementById('nights').value||0,p=+document.getElementById('people').value||0,s=+document.getElementById('svc').value||0,fx=+document.getElementById('fx').value||0.2;var fuel=450*n*p,port=650*n*p,svc=s*n*p,tax=3000*fx*p,total=fuel+port+svc+tax;document.getElementById('calcResult').textContent='燃油費 NT$'+fuel.toLocaleString()+' + 港務費 NT$'+port.toLocaleString()+' + 服務費 NT$'+svc.toLocaleString()+' + 日本出國稅約 NT$'+Math.round(tax).toLocaleString()+' = 總計約 NT$'+Math.round(total).toLocaleString();}
 calcTotal();
 </script>
 </body>
